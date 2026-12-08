@@ -1,0 +1,41 @@
+<!-- @dsCard height=300 -->
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><title>NaviTour</title><style>html,body{margin:0;height:100%}
+body{background:var(--surface);color:var(--ink);font-family:var(--font-sans);overflow:hidden}
+.cover{position:relative;height:300px;overflow:hidden}
+.art{position:absolute;top:0;left:480px;width:480px;height:300px;overflow:hidden}
+.art svg{display:block}
+.navy{fill:var(--navy-900)} .tint{fill:var(--teal-100)} .teal{fill:var(--teal-400)} .sun{fill:var(--sun-400)}
+.blk{rx:var(--radius-lg)}
+.pillb{fill:var(--navy-900)} .stop{fill:var(--surface);stroke:var(--navy-900);stroke-width:4}
+.pillt{fill:var(--teal-400)} .stopt{fill:var(--navy-900);stroke:var(--teal-400);stroke-width:4}
+.words{position:absolute;left:var(--space-8);bottom:var(--space-8);max-width:440px}
+.name{margin:0;font-size:88px;line-height:.92;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.tag{margin:var(--space-3) 0 0 4px;font-size:14px;line-height:20px;color:var(--ink-muted)}</style></head>
+<body>
+<div class="cover"><div class="art" aria-hidden="true"><svg viewBox="0 0 480 300" width="480" height="300">
+<!--
+  blocks      navy-900 216×300 slab bleeding off top and bottom (the brand, ~23%) · teal-400 pill 168×56 · teal-100 168×120 tint · sun-400 disc r12 once (it only means "get off now")
+  arrangement one tall navy slab on the right with satellites to its left, like a phone screen with its sheet
+  pattern     a combi route of pills and stop-discs, from "rutas exactas" and the route styling (pills = ride segments, discs = paraderos): radius-pill pills at a space-6 pitch crossing the tint and cutting through the slab
+  scales      sides in space-4/space-6 multiples; gutters space-4; corners radius-lg on blocks, radius-pill on pills and discs
+-->
+<rect class="navy blk" x="264" y="-24" width="216" height="348"/>
+<rect class="tint blk" x="80" y="148" width="168" height="120"/>
+<rect class="teal pill" x="80" y="48" width="168" height="56" rx="28"/>
+<rect class="pillb" x="96" y="196" width="72" height="16" rx="8"/>
+<circle class="stop" cx="184" cy="204" r="8"/>
+<rect class="pillb" x="200" y="196" width="96" height="16" rx="8"/>
+<circle class="stopt" cx="312" cy="204" r="8"/>
+<rect class="pillt" x="304" y="148" width="16" height="48" rx="8"/>
+<circle class="stopt" cx="312" cy="132" r="8"/>
+<rect class="pillt" x="328" y="124" width="72" height="16" rx="8"/>
+<circle class="sun" cx="424" cy="132" r="12"/>
+<rect class="pillt" x="336" y="228" width="24" height="16" rx="8"/>
+<rect class="pillt" x="376" y="228" width="56" height="16" rx="8"/>
+<rect class="pillt" x="304" y="260" width="40" height="16" rx="8"/>
+<rect class="pillt" x="360" y="260" width="24" height="16" rx="8"/>
+</svg></div><div class="words"><h1 class="name">NaviTour</h1><p class="tag">Muévete como local.</p></div></div>
+</body>
+</html>

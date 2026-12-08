@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head><style>@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&display=swap");
+:root{--navy-950:#071a33;--navy-900:#0b2545;--navy-700:#1b3a66;--navy-500:#3d5a80;--teal-400:#2ec4b6;--teal-600:#12998d;--teal-700:#0b7a70;--teal-100:#ddf6f3;--sun-400:#ffc145;--sun-100:#fff3d6;--red-600:#c2372b;--surface:#ffffff;--surface-2:#f2f5f8;--line:#d9e1ea;--ink:#0b2545;--ink-muted:#526277;--on-brand:#ffffff;--map-land:#eeece5;--map-block:#e2dfd4;--map-road:#ffffff;--map-water:#a8dbe2;--map-park:#d4e6cc;--map-label:#5d6676;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--radius-sm:10px;--radius-md:14px;--radius-lg:24px;--radius-pill:999px;--shadow-float:0 4px 14px rgba(11,37,69,0.16);--shadow-sheet:0 -6px 24px rgba(11,37,69,0.14);--touch-min:48px;--button-lg:56px;--font-sans:"Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;}
+
+/* NaviTour — estilos compartidos de componentes. Todo valor sale de tokens.css. */
+body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: var(--surface); -webkit-font-smoothing: antialiased; }
+* { box-sizing: border-box; }
+
+/* ---------- Iconos (sprite inline, trazo 2px, rejilla 24) ---------- */
+.nt-ic { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.nt-ic--sm { width: 18px; height: 18px; }
+.nt-ic--lg { width: 28px; height: 28px; }
+
+/* ---------- Botones ---------- */
+.nt-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--button-lg); padding: 0 var(--space-5); border: 0; border-radius: var(--radius-md); font: 700 17px/22px var(--font-sans); cursor: pointer; text-decoration: none; }
+.nt-btn:focus-visible { outline: 3px solid var(--teal-400); outline-offset: 3px; }
+.nt-btn--primary { background: var(--navy-900); color: var(--on-brand); }
+.nt-btn--primary:active { background: var(--navy-700); }
+.nt-btn--accent { background: var(--teal-400); color: var(--navy-900); }
+.nt-btn--secondary { background: var(--surface); color: var(--navy-900); box-shadow: inset 0 0 0 2px var(--line); }
+.nt-btn--ghost { background: transparent; color: var(--teal-700); padding: 0 var(--space-3); }
+.nt-btn--sm { min-height: var(--touch-min); font-size: 15px; padding: 0 var(--space-4); }
+.nt-btn--block { width: 100%; }
+.nt-btn--icon { width: var(--touch-min); min-height: var(--touch-min); padding: 0; border-radius: var(--radius-pill); background: var(--surface); color: var(--navy-900); box-shadow: var(--shadow-float); }
+.nt-btn[disabled] { background: var(--surface-2); color: var(--ink-muted); box-shadow: none; cursor: default; }
+
+/* ---------- Buscador ---------- */
+.nt-search { display: flex; align-items: center; gap: var(--space-3); height: var(--button-lg); padding: 0 var(--space-4); background: var(--surface); border-radius: var(--radius-md); box-shadow: var(--shadow-float); color: var(--navy-900); }
+.nt-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 600 17px/22px var(--font-sans); color: var(--ink); }
+.nt-search input::placeholder { color: var(--ink-muted); font-weight: 500; }
+
+/* ---------- Pills de estado e insignias ---------- */
+.nt-pill { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 var(--space-3); border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--shadow-float); font: 600 14px/18px var(--font-sans); color: var(--ink); white-space: nowrap; }
+.nt-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--teal-400); box-shadow: 0 0 0 3px var(--teal-100); flex: none; }
+.nt-pill--warn .nt-dot { background: var(--sun-400); box-shadow: 0 0 0 3px var(--sun-100); }
+.nt-pill--off .nt-dot { background: var(--red-600); box-shadow: 0 0 0 3px #f8dcd9; }
+.nt-badge { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 10px; border-radius: var(--radius-pill); font: 700 13px/1 var(--font-sans); background: var(--surface-2); color: var(--ink); white-space: nowrap; }
+.nt-badge--featured { background: var(--sun-100); color: var(--navy-900); }
+.nt-badge--teal { background: var(--teal-100); color: var(--teal-700); }
+.nt-badge--navy { background: var(--navy-900); color: var(--on-brand); }
+
+/* ---------- Selector de idioma ---------- */
+.nt-lang { display: inline-flex; padding: 3px; border-radius: var(--radius-pill); background: var(--surface-2); }
+.nt-lang button { min-width: 40px; height: 30px; border: 0; border-radius: var(--radius-pill); background: transparent; font: 700 13px/1 var(--font-sans); color: var(--ink-muted); cursor: pointer; }
+.nt-lang button[aria-pressed="true"] { background: var(--navy-900); color: var(--on-brand); }
+
+/* ---------- Insignia de línea ---------- */
+.nt-line { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 64px; height: 64px; padding: 0 var(--space-2); border-radius: var(--radius-md); background: var(--navy-900); color: var(--on-brand); flex: none; }
+.nt-line b { font: 800 28px/1 var(--font-sans); }
+.nt-line small { font: 700 10px/1 var(--font-sans); letter-spacing: .1em; color: var(--teal-400); }
+.nt-line--sm { min-width: 44px; height: 44px; border-radius: var(--radius-sm); }
+.nt-line--sm b { font-size: 20px; }
+.nt-line--sm small { font-size: 8px; }
+
+/* ---------- Mosaicos de dato ---------- */
+.nt-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); }
+.nt-stat { background: var(--surface-2); border-radius: var(--radius-sm); padding: var(--space-3); }
+.nt-stat-k { display: block; font: 700 12px/16px var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); }
+.nt-stat-v { display: block; margin-top: 2px; font: 800 24px/30px var(--font-sans); color: var(--ink); white-space: nowrap; }
+.nt-stat-v small { font-size: 15px; font-weight: 700; }
+
+/* ---------- Hoja inferior ---------- */
+.nt-sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--surface); border-radius: var(--radius-lg) var(--radius-lg) 0 0; box-shadow: var(--shadow-sheet); padding: 10px var(--space-5) 28px; }
+.nt-handle { width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto var(--space-4); }
+.nt-sheet h2 { margin: 0; font: 700 22px/28px var(--font-sans); }
+.nt-kicker { margin: 0 0 var(--space-2); font: 700 12px/16px var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); }
+.nt-meta { margin: 4px 0 0; font: 600 14px/18px var(--font-sans); color: var(--ink-muted); }
+
+/* ---------- Fila de lugar sugerido ---------- */
+.nt-place { display: flex; align-items: center; gap: 14px; min-height: 68px; padding: var(--space-2) 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.nt-place:last-child { border-bottom: 0; }
+.nt-place-ic { width: 44px; height: 44px; border-radius: var(--radius-sm); background: var(--teal-100); color: var(--teal-700); display: grid; place-items: center; flex: none; }
+.nt-place-t { flex: 1; min-width: 0; }
+.nt-place-t b { display: block; font: 700 17px/22px var(--font-sans); }
+.nt-place-t span { display: block; font: 600 14px/18px var(--font-sans); color: var(--ink-muted); }
+.nt-place > .nt-ic { color: var(--navy-500); }
+
+/* ---------- Pasos de ruta ---------- */
+.nt-steps { list-style: none; margin: 0; padding: 0; }
+.nt-step { position: relative; display: flex; gap: 14px; padding-bottom: var(--space-4); }
+.nt-step:last-child { padding-bottom: 0; }
+.nt-step::before { content: ""; position: absolute; left: 15px; top: 34px; bottom: 2px; width: 2px; background: var(--line); }
+.nt-step:last-child::before { display: none; }
+.nt-step-ic { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--surface-2); color: var(--navy-900); }
+.nt-step--ride .nt-step-ic { background: var(--navy-900); color: var(--on-brand); }
+.nt-step--end .nt-step-ic { background: var(--teal-400); color: var(--navy-900); }
+.nt-step b { display: block; font: 700 17px/22px var(--font-sans); }
+.nt-step span { display: block; font: 500 15px/20px var(--font-sans); color: var(--ink-muted); }
+.nt-step .nt-ic { width: 18px; height: 18px; }
+
+/* ---------- Aviso de bajada ---------- */
+.nt-alert { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-4); border-radius: var(--radius-md); background: var(--sun-400); color: var(--navy-900); box-shadow: var(--shadow-float); }
+.nt-alert-ic { width: 44px; height: 44px; border-radius: 50%; background: var(--navy-900); color: var(--sun-400); display: grid; place-items: center; flex: none; }
+.nt-alert b { display: block; font: 800 20px/24px var(--font-sans); }
+.nt-alert span { display: block; margin-top: 2px; font: 600 15px/20px var(--font-sans); }
+.nt-alert em { display: inline-block; margin-top: 8px; padding: 4px 10px; border-radius: var(--radius-pill); background: var(--sun-100); font: 700 14px/18px var(--font-sans); font-style: normal; }
+
+/* ---------- Progreso de paraderos ---------- */
+.nt-stops { display: flex; align-items: center; height: 24px; }
+.nt-stops i { width: 14px; height: 14px; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 3px var(--line); flex: none; }
+.nt-stops i.done { background: var(--navy-700); box-shadow: none; }
+.nt-stops i.next { width: 22px; height: 22px; background: var(--sun-400); box-shadow: 0 0 0 4px var(--sun-100); }
+.nt-stops i.goal { width: 22px; height: 22px; background: var(--teal-400); box-shadow: inset 0 0 0 4px var(--navy-900); }
+.nt-stops s { flex: 1; height: 4px; background: var(--line); text-decoration: none; }
+.nt-stops s.done { background: var(--navy-700); }
+.nt-stops-label { display: flex; justify-content: space-between; margin-top: var(--space-2); font: 600 13px/16px var(--font-sans); color: var(--ink-muted); }
+
+/* ---------- Banner Premium sutil ---------- */
+.nt-promo { display: flex; align-items: center; gap: var(--space-3); padding: 10px 10px 10px 14px; border-radius: var(--radius-md); background: var(--teal-100); color: var(--ink); }
+.nt-promo > .nt-ic { color: var(--teal-700); }
+.nt-promo p { flex: 1; margin: 0; font: 600 14px/18px var(--font-sans); }
+.nt-promo p b { font-weight: 800; }
+.nt-promo .nt-btn { min-height: 40px; height: 40px; padding: 0 14px; font-size: 14px; background: var(--surface); color: var(--teal-700); }
+
+/* ---------- Cupón ---------- */
+.nt-coupon { position: relative; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--teal-100); border: 2px dashed var(--teal-700); color: var(--ink); }
+.nt-coupon-pct { font: 800 26px/1 var(--font-sans); color: var(--teal-700); }
+.nt-coupon-t { flex: 1; min-width: 0; }
+.nt-coupon-t b { display: block; font: 700 15px/20px var(--font-sans); }
+.nt-coupon-t span { display: block; font: 600 13px/16px var(--font-sans); color: var(--ink-muted); }
+.nt-code { font: 800 14px/1 var(--font-sans); letter-spacing: .08em; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--surface); color: var(--navy-900); }
+
+/* ---------- Teléfono (solo para presentar pantallas) ---------- */
+.nt-stage { display: flex; gap: 40px; justify-content: center; align-items: flex-start; padding: 28px 24px 24px; background: var(--surface-2); min-height: 100vh; }
+.nt-col { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.nt-col-label { font: 700 13px/16px var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); }
+.nt-phone { width: 380px; padding: 10px; border-radius: 46px; background: var(--navy-950); flex: none; }
+.nt-screen { position: relative; width: 360px; height: 760px; border-radius: 36px; overflow: hidden; background: var(--map-land); }
+.nt-map { position: absolute; inset: 0; width: 360px; height: 760px; display: block; }
+.nt-status { position: absolute; top: 0; left: 0; right: 0; height: 44px; z-index: 5; display: flex; align-items: center; justify-content: space-between; padding: 6px 28px 0; font: 700 15px/1 var(--font-sans); color: var(--ink); }
+.nt-status--dark { color: var(--on-brand); }
+.nt-status svg { height: 12px; fill: currentColor; }
+.nt-top { position: absolute; top: 50px; left: var(--space-4); right: var(--space-4); z-index: 4; }
+
+/* map label halo */
+.nt-map text { font-family: var(--font-sans); paint-order: stroke; stroke: var(--map-road); stroke-width: 4px; stroke-linejoin: round; }
+</style><meta charset="utf-8"><title>NaviTour — 2 · Resultado de ruta</title></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol><symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 10h16M7 17v3M17 17v3M8 13.5h.01M16 13.5h.01"/></symbol><symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2-6 3 3v3M12 15l-1-5 4 1 2 3M11 10l-3 2-1 3"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-coins" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.4-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.2 0-2.1-.6-2.6-1.6M12 6.5V8M12 16v1.5"/></symbol><symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol><symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol><symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol><symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 4.5-2.8M9.5 5.1A15 15 0 0 1 22 8.5M5 12a10 10 0 0 1 4-2.2M14.5 9.9A10 10 0 0 1 19 12M8.5 15.5a5 5 0 0 1 7 0M12 19h.01M3 3l18 18"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol><symbol id="i-map-dl" viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></symbol><symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol><symbol id="i-no-ads" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 3l18 18"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.8-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.8z"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></symbol><symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4zM10 6v2M10 11v2M10 16v2"/></symbol><symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3"/></symbol><symbol id="i-boat" viewBox="0 0 24 24"><path d="M3 16l2 4h14l2-4zM6 16v-5h12v5M12 11V4l5 4h-5"/></symbol><symbol id="i-mountain" viewBox="0 0 24 24"><path d="M3 20l6-10 4 6 3-4 5 8z"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M12 4v11M7 9l5-5 5 5M5 14v6h14v-6"/></symbol><symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></symbol></svg>
+<div class="nt-stage" style="position:relative;padding-top:56px"><div style="position:absolute;top:16px;right:24px;display:flex;align-items:center;gap:10px;font:600 13px/1 var(--font-sans);color:var(--ink-muted)"><span data-en="View in">Ver en</span> <div class="nt-lang" role="group" aria-label="Idioma / Language"><button data-lang="es" aria-pressed="true">ES</button><button data-lang="en" aria-pressed="false">EN</button></div></div><div class="nt-col"><span class="nt-col-label" data-en="Route result">Resultado de ruta</span><div class="nt-phone"><div class="nt-screen"><div class="nt-status"><span>9:41</span><svg viewBox="0 0 64 12" width="64"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="1" width="3" height="11" rx="1"/><rect x="34" y="1" width="24" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="36.5" y="3.5" width="15" height="6" rx="1.5"/><rect x="59.5" y="4" width="2" height="5" rx="1"/></svg></div><svg class="nt-map" viewBox="0 0 360 760" aria-hidden="true"><rect width="360" height="760" fill="var(--map-road)"/><g transform="translate(0 10)"><rect x="-54" y="-414" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="-54" y="-334" width="68" height="68" rx="3" fill="var(--map-block)"/><rect x="-54" y="-254" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="-54" y="-174" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="-54" y="-94" width="68" height="68" rx="3" fill="var(--map-block)"/><rect x="-54" y="-14" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="-54" y="66" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="-54" y="146" width="68" height="68" rx="3" fill="var(--map-block)"/><rect x="-54" y="226" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="-54" y="306" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="-54" y="386" width="68" height="68" rx="3" fill="var(--map-block)"/><rect x="-54" y="466" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="-54" y="546" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="-54" y="626" width="68" height="68" rx="3" fill="var(--map-block)"/><rect x="-54" y="706" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="-54" y="786" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="-54" y="866" width="68" height="68" rx="3" fill="var(--map-block)"/><rect x="-54" y="946" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="-54" y="1026" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="26" y="-414" width="68" height="68" rx="3" fill="var(--map-block)"/><rect x="26" y="-334" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="26" y="-254" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="26" y="-174" width="68" height="68" rx="3" fill="var(--map-block)"/><rect x="26" y="-94" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="26" y="-14" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="26" y="66" width="68" height="68" rx="3" fill="var(--map-block)"/><rect x="26" y="146" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="26" y="226" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="26" y="306" width="68" height="68" rx="3" fill="var(--map-block)"/><rect x="26" y="386" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="26" y="466" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="26" y="546" width="68" height="68" rx="3" fill="var(--map-block)"/><rect x="26" y="626" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="26" y="706" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="26" y="786" width="68" height="68" rx="3" fill="var(--map-block)"/><rect x="26" y="866" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="26" y="946" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="26" y="1026" width="68" height="68" rx="3" fill="var(--map-block)"/><rect x="106" y="-414" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="106" y="-334" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="106" y="-254" width="68" height="68" rx="3" fill="var(--map-block)"/><rect x="106" y="-174" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="106" y="-94" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="106" y="-14" width="68" height="68" rx="3" fill="var(--map-block)"/><rect x="106" y="66" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="106" y="146" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="106" y="226" width="68" height="68" rx="3" fill="var(--map-park)"/><rect x="106" y="306" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="106" y="386" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="106" y="466" width="68" height="68" rx="3" fill="var(--map-block)"/><rect x="106" y="546" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="106" y="626" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="106" y="706" width="68" height="68" rx="3" fill="var(--map-block)"/><rect x="106" y="786" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="106" y="866" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="106" y="946" width="68" height="68" rx="3" fill="var(--map-block)"/><rect x="106" y="1026" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="186" y="-414" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="186" y="-334" width="68" height="68" rx="3" fill="var(--map-block)"/><rect x="186" y="-254" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="186" y="-174" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="186" y="-94" width="68" height="68" rx="3" fill="var(--map-block)"/><rect x="186" y="-14" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="186" y="66" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="186" y="146" width="68" height="68" rx="3" fill="var(--map-block)"/><rect x="186" y="226" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="186" y="306" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="186" y="386" width="68" height="68" rx="3" fill="var(--map-block)"/><rect x="186" y="466" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="186" y="546" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="186" y="626" width="68" height="68" rx="3" fill="var(--map-block)"/><rect x="186" y="706" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="186" y="786" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="186" y="866" width="68" height="68" rx="3" fill="var(--map-block)"/><rect x="186" y="946" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="186" y="1026" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="266" y="-414" width="68" height="68" rx="3" fill="var(--map-block)"/><rect x="266" y="-334" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="266" y="-254" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="266" y="-174" width="68" height="68" rx="3" fill="var(--map-block)"/><rect x="266" y="-94" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="266" y="-14" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="266" y="66" width="68" height="68" rx="3" fill="var(--map-block)"/><rect x="266" y="146" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="266" y="226" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="266" y="306" width="68" height="68" rx="3" fill="var(--map-block)"/><rect x="266" y="386" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="266" y="466" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="266" y="546" width="68" height="68" rx="3" fill="var(--map-block)"/><rect x="266" y="626" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="266" y="706" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="266" y="786" width="68" height="68" rx="3" fill="var(--map-block)"/><rect x="266" y="866" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="266" y="946" width="68" height="68" rx="3" fill="var(--map-land)"/><rect x="266" y="1026" width="68" height="68" rx="3" fill="var(--map-block)"/><path d="M-20 700 L 300 420" stroke="var(--map-road)" stroke-width="14"/><path d="M318 -600 C 298 -250 334 40 306 200 C 288 330 328 560 300 1300 L 420 1300 L 420 -600 Z" fill="var(--map-water)"/><path d="M318 -600 C 298 -250 334 40 306 200 C 288 330 328 560 300 1300" fill="none" stroke="var(--map-road)" stroke-width="10" transform="translate(-8 0)"/><text x="140" y="263" text-anchor="middle" font-size="10" font-weight="700" fill="var(--map-label)">Plaza</text><text x="140" y="276" text-anchor="middle" font-size="10" font-weight="700" fill="var(--map-label)">de Armas</text><text x="186" y="560" font-size="10" font-weight="700" fill="var(--map-label)" transform="rotate(-90 186 560)">Jr. Lima</text><text x="40" y="386" font-size="10" font-weight="700" fill="var(--map-label)">Av. El Sol</text><text x="352" y="640" font-size="12" font-weight="700" font-style="italic" fill="#3f7d88" stroke="var(--map-water)" transform="rotate(-90 352 640)">Lago Titicaca</text><polyline points="140,220 100,220" fill="none" stroke="var(--navy-500)" stroke-width="4" stroke-dasharray="1 8" stroke-linecap="round"/><polyline points="260,140 300,122" fill="none" stroke="var(--navy-500)" stroke-width="4" stroke-dasharray="1 8" stroke-linecap="round"/><polyline points="100,220 100,140 260,140" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/><polyline points="100,220 100,140 260,140" fill="none" stroke="var(--teal-600)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="140" cy="140" r="5" fill="#fff" stroke="var(--navy-900)" stroke-width="2.5"/><circle cx="180" cy="140" r="5" fill="#fff" stroke="var(--navy-900)" stroke-width="2.5"/><circle cx="220" cy="140" r="5" fill="#fff" stroke="var(--navy-900)" stroke-width="2.5"/><circle cx="100" cy="220" r="11" fill="var(--navy-900)" stroke="#fff" stroke-width="3"/><circle cx="100" cy="220" r="4" fill="#fff"/><circle cx="260" cy="140" r="11" fill="var(--navy-900)" stroke="#fff" stroke-width="3"/><circle cx="260" cy="140" r="4" fill="#fff"/><g transform="translate(300 122)"><path d="M0 0 C -12 -14 -14 -20 -14 -26 a14 14 0 0 1 28 0 c0 6 -2 12 -14 26z" fill="var(--teal-400)" stroke="var(--navy-900)" stroke-width="2.5"/><circle cx="0" cy="-26" r="5" fill="var(--navy-900)"/></g><circle cx="140" cy="220" r="9" fill="var(--teal-400)" stroke="#fff" stroke-width="3.5"/></g></svg><div class="nt-top" style="display:flex;gap:10px;align-items:center"><button class="nt-btn nt-btn--icon" aria-label="Volver"><svg class="nt-ic" aria-hidden="true"><use href="#i-chev-l"/></svg></button><div class="nt-search" style="flex:1;height:48px;gap:10px;font:600 15px/1 var(--font-sans)"><span class="nt-dot"></span><span data-en="Your location">Tu ubicación</span><svg class="nt-ic nt-ic--sm" aria-hidden="true"><use href="#i-chev-r"/></svg><b>Muelle</b></div></div><div class="nt-sheet" style="z-index:4"><div class="nt-handle"></div><div style="display:flex;gap:14px;align-items:center;margin-bottom:16px"><span class="nt-line"><small>COMBI</small><b>15</b></span><div><h2 data-en="To Puno Pier">Al Muelle de Puno</h2><p class="nt-meta" data-en="Windshield sign: &lt;b&gt;MUELLE – SALCEDO&lt;/b&gt;">Letrero: <b>MUELLE – SALCEDO</b></p></div></div><div class="nt-stats" style="margin-bottom:18px"><div class="nt-stat"><span class="nt-stat-k" data-en="Fare">Tarifa</span><span class="nt-stat-v">S/ 1.00</span></div><div class="nt-stat"><span class="nt-stat-k" data-en="Time">Tiempo</span><span class="nt-stat-v">14 <small>min</small></span></div><div class="nt-stat"><span class="nt-stat-k" data-en="Stops">Paraderos</span><span class="nt-stat-v">5</span></div></div><ol class="nt-steps" style="margin-bottom:18px"><li class="nt-step"><span class="nt-step-ic"><svg class="nt-ic" aria-hidden="true"><use href="#i-walk"/></svg></span><div><b data-en="Walk 3 min">Camina 3 min</b><span data-en="To the Parque Pino stop">Hasta el paradero Parque Pino</span></div></li><li class="nt-step nt-step--ride"><span class="nt-step-ic"><svg class="nt-ic" aria-hidden="true"><use href="#i-bus"/></svg></span><div><b data-en="Board Line 15">Sube a la Línea 15</b><span data-en="Pay S/ 1.00 to the conductor">Paga S/ 1.00 al cobrador</span></div></li><li class="nt-step nt-step--end"><span class="nt-step-ic"><svg class="nt-ic" aria-hidden="true"><use href="#i-flag"/></svg></span><div><b data-en="Get off at Muelle stop">Baja en paradero Muelle</b><span data-en="We’ll alert you before it">Te avisamos antes de llegar</span></div></li></ol><button class="nt-btn nt-btn--primary nt-btn--block"><svg class="nt-ic" aria-hidden="true"><use href="#i-locate"/></svg><span data-en="Start tracking">Iniciar seguimiento</span></button><p style="display:flex;gap:6px;align-items:center;justify-content:center;margin:12px 0 0;font:600 13px/16px var(--font-sans);color:var(--teal-700)"><svg class="nt-ic nt-ic--sm" aria-hidden="true"><use href="#i-check"/></svg><span data-en="Route saved for offline use">Ruta guardada para usar sin internet</span></p></div></div></div></div></div>
+<script>
+(function(){
+  function setLang(lang){
+    document.querySelectorAll('.nt-lang button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.lang===lang)); });
+    document.querySelectorAll('[data-en]').forEach(function(el){
+      if(el.dataset.es===undefined) el.dataset.es = el.innerHTML;
+      el.innerHTML = lang==='en' ? el.dataset.en : el.dataset.es;
+    });
+    document.querySelectorAll('[data-en-ph]').forEach(function(el){
+      if(el.dataset.esPh===undefined) el.dataset.esPh = el.placeholder;
+      el.placeholder = lang==='en' ? el.dataset.enPh : el.dataset.esPh;
+    });
+  }
+  document.querySelectorAll('.nt-lang button').forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.lang); }); });
+})();
+</script>
+</body>
+</html>
