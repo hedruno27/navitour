@@ -5,6 +5,7 @@ import type { Business } from '@/types/business';
 export const MOCK_BUSINESSES: Business[] = [
   {
     id: 'cafe-lago-sagrado',
+    coordinate: [-70.0262, -15.8398],
     tier: 'featured',
     name: 'Café Lago Sagrado',
     category: { es: 'Café · Desayunos', en: 'Café · Breakfast' },
@@ -19,6 +20,7 @@ export const MOCK_BUSINESSES: Business[] = [
   },
   {
     id: 'hostal-winay-puno',
+    coordinate: [-70.0236, -15.8419],
     tier: 'basic',
     name: 'Hostal Wiñay Puno',
     category: { es: 'Hospedaje', en: 'Lodging' },

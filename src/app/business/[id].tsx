@@ -1,12 +1,12 @@
 import { router, useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
 import { Badge, BottomSheet, Button, Coupon, Icon } from '@/components';
-import { BusinessPin } from '@/components/map/business-pin';
-import { MapPlaceholder } from '@/components/map/map-placeholder';
+import { NaviMap } from '@/components/map/navi-map';
 import { getBusiness } from '@/features/ads/mock-businesses';
 import type { Language } from '@/i18n';
 import { colors, fonts, radius, spacing, typography } from '@/theme/tokens';
@@ -18,6 +18,7 @@ export default function BusinessScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const business = getBusiness(id);
   const lang = i18n.language as Language;
+  const [sheetHeight, setSheetHeight] = useState(0);
 
   const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
@@ -34,16 +35,21 @@ export default function BusinessScreen() {
 
   return (
     <View style={styles.screen}>
-      <MapPlaceholder />
-      {/* Mapa atenuado: la atención va a la ficha. */}
-      <View style={styles.dim} pointerEvents="none" />
-      <BusinessPin icon={business.icon} label={business.name} selected style={styles.selectedPin} />
+      {/* Mapa atenuado: la atención va a la ficha. El pin seleccionado crece con halo. */}
+      <NaviMap
+        center={business.coordinate}
+        zoom={16}
+        showUser
+        dimmed
+        bottomInset={sheetHeight}
+        pins={[{ id: business.id, coordinate: business.coordinate, icon: business.icon, label: business.name, selected: true }]}
+      />
 
       <View style={[styles.top, { top: insets.top + spacing.s2 }]}>
         <Button variant="icon" icon="close" accessibilityLabel={t('common.a11y.close')} onPress={close} />
       </View>
 
-      <BottomSheet>
+      <BottomSheet onHeight={setSheetHeight}>
         <PhotoPlaceholder label={t('business.photoPlaceholder')} />
 
         <View style={styles.badgeRow}>
@@ -135,8 +141,6 @@ function PhotoPlaceholder({ label }: { label: string }) {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.mapLand },
   center: { alignItems: 'center', justifyContent: 'center' },
-  dim: { ...StyleSheet.absoluteFill, backgroundColor: colors.navy900, opacity: 0.18 },
-  selectedPin: { top: '18%', left: '52%' },
   top: { position: 'absolute', right: spacing.s4 },
   photo: { height: 104, borderRadius: radius.md, overflow: 'hidden' },
   photoLabel: {

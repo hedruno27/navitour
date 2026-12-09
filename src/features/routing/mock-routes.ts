@@ -1,8 +1,13 @@
+import type { Coord } from '@/types/geo';
 import type { Route } from '@/types/route';
+
+import { MOCK_ORIGIN, mockGeometry } from './mock-geometry';
 
 // DATOS DE EJEMPLO para desarrollo, mientras no exista el servicio de rutas (Dijkstra/A* en backend).
 // Las líneas, letreros y tarifas reales salen del mapeo de campo (PostgreSQL), nunca del cliente.
-export const MOCK_ROUTES: Record<string, Route> = {
+type MockRoute = Omit<Route, 'destinationCoord' | 'geometry'>;
+
+const BASE: Record<string, MockRoute> = {
   'muelle-puno': {
     placeId: 'muelle-puno',
     destination: { es: 'Muelle de Puno', en: 'Puno Pier' },
@@ -95,3 +100,24 @@ export const MOCK_ROUTES: Record<string, Route> = {
     alightStop: 'Jr. Puno',
   },
 };
+
+const DESTINATIONS: Record<string, Coord> = {
+  'muelle-puno': [-70.0166, -15.8362],
+  'kuntur-wasi': [-70.0352, -15.8448],
+  'terminal-terrestre': [-70.0198, -15.8456],
+  'plaza-armas-puno': [-70.0287, -15.8406],
+  'arco-deustua': [-70.0294, -15.8379],
+  'cafe-lago-sagrado': [-70.0262, -15.8398],
+  'hostal-winay-puno': [-70.0236, -15.8419],
+};
+
+export const MOCK_ROUTES: Record<string, Route> = Object.fromEntries(
+  Object.entries(BASE).map(([id, r]) => [
+    id,
+    {
+      ...r,
+      destinationCoord: DESTINATIONS[id],
+      geometry: mockGeometry(MOCK_ORIGIN, DESTINATIONS[id], r.stopCount),
+    },
+  ]),
+);

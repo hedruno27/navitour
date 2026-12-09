@@ -1,4 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -11,8 +12,7 @@ import {
   RouteSteps,
   StatTiles,
 } from '@/components';
-import { MapPlaceholder } from '@/components/map/map-placeholder';
-import { RouteOverlayPlaceholder } from '@/components/map/route-overlay-placeholder';
+import { NaviMap } from '@/components/map/navi-map';
 import { useRoute } from '@/features/routing/use-route';
 import type { Language } from '@/i18n';
 import { colors, fonts, radius, shadows, spacing, typography } from '@/theme/tokens';
@@ -25,6 +25,7 @@ export default function RouteResultScreen() {
   const { placeId } = useLocalSearchParams<{ placeId: string }>();
   const { route, saved } = useRoute(placeId);
   const lang = i18n.language as Language;
+  const [sheetHeight, setSheetHeight] = useState(0);
 
   const goBack = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
@@ -41,8 +42,12 @@ export default function RouteResultScreen() {
 
   return (
     <View style={styles.screen}>
-      <MapPlaceholder showUser={false} />
-      <RouteOverlayPlaceholder stopCount={route.stopCount} />
+      <NaviMap
+        center={route.destinationCoord}
+        showUser
+        route={{ geometry: route.geometry, destination: route.destinationCoord }}
+        bottomInset={sheetHeight}
+      />
 
       <View style={[styles.top, { top: insets.top + spacing.s2 }]}>
         <Button variant="icon" icon="chevL" accessibilityLabel={t('common.a11y.back')} onPress={goBack} />
@@ -58,7 +63,7 @@ export default function RouteResultScreen() {
         </View>
       </View>
 
-      <BottomSheet>
+      <BottomSheet onHeight={setSheetHeight}>
         <View style={styles.header}>
           <LineBadge line={route.line} vehicle={route.vehicle} />
           <View style={styles.headerText}>
