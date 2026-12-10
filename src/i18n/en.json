@@ -51,7 +51,14 @@
     "startTracking": "Start tracking",
     "savedOffline": "Route saved for offline use",
     "notFound": "We couldn’t find a route to that place.",
-    "backHome": "Back to home"
+    "backHome": "Back to home",
+    "loading": "Finding the best route…",
+    "fallbackOrigin": "Parque Pino (sample)",
+    "transferTitle": "Transfer to line {{line}}",
+    "transferDetail": "At the {{stop}} stop · pay {{fare}}",
+    "walkOnlyDetail": "It's close: no combi needed",
+    "walkOnlyEnd": "You arrive on foot",
+    "testNotice": "Test route: combi paths aren't verified on the ground yet."
   },
   "trip": {
     "getOffNext": "Get off at the next stop",

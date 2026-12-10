@@ -59,6 +59,7 @@
     "seed": "for f in database/seeds/*.sql; do echo \"→ $f\"; docker compose exec -T db psql -U navitour -d navitour -v ON_ERROR_STOP=1 -q -f \"/$f\" || exit 1; done",
     "db:coverage": "docker compose exec -T db psql -U navitour -d navitour -v ON_ERROR_STOP=1 -c \"SELECT * FROM route_coverage ORDER BY code\"",
     "db:network": "mkdir -p backend/algorithms/.cache && docker compose exec -T db psql -U navitour -d navitour -At -c \"SELECT transit_network('puno')\" > backend/algorithms/.cache/puno-network.json && echo \"✔ backend/algorithms/.cache/puno-network.json\"",
+    "db:network:app": "mkdir -p src/features/routing/data && docker compose exec -T db psql -U navitour -d navitour -At -c \"SELECT transit_network('puno')\" > src/features/routing/data/puno-network.json && echo \"✔ src/features/routing/data/puno-network.json\"",
     "algo:install": "npm --prefix backend/algorithms install",
     "algo:test": "npm --prefix backend/algorithms test",
     "algo:benchmark": "npm --prefix backend/algorithms run benchmark"

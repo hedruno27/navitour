@@ -25,4 +25,14 @@ export type Route = {
   alightStop: string;
   destinationCoord: Coord;
   geometry: RouteGeometry;
+  /** Código oficial de la línea: «RTU-01» (`line` es lo que va en la insignia: «01»). */
+  lineCode?: string;
+  /** El recorrido de alguna combi del viaje es de prueba (sin verificar en campo). */
+  isTest?: boolean;
+  /** Segunda combi, si hay que transbordar. */
+  transfer?: { line: string; lineCode: string; vehicle: Vehicle; boardStop: string; fare: number | null };
+  /** El destino está cerca: mejor ir a pie, sin combi. */
+  walkOnly?: boolean;
+  /** No había GPS en Puno: el viaje sale de un punto de ejemplo (Parque Pino). */
+  originIsFallback?: boolean;
 };

@@ -1,10 +1,11 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
+  Badge,
   BottomSheet,
   Button,
   Icon,
@@ -23,11 +24,20 @@ export default function RouteResultScreen() {
   const { t, i18n } = useTranslation();
   const insets = useSafeAreaInsets();
   const { placeId } = useLocalSearchParams<{ placeId: string }>();
-  const { route, saved } = useRoute(placeId);
+  const { route, loading, saved } = useRoute(placeId);
   const lang = i18n.language as Language;
   const [sheetHeight, setSheetHeight] = useState(0);
 
   const goBack = () => (router.canGoBack() ? router.back() : router.replace('/'));
+
+  if (loading) {
+    return (
+      <View style={[styles.screen, styles.notFound, { paddingTop: insets.top }]}>
+        <ActivityIndicator size="large" color={colors.navy900} />
+        <Text style={styles.notFoundText}>{t('route.loading')}</Text>
+      </View>
+    );
+  }
 
   if (!route) {
     return (
@@ -39,6 +49,29 @@ export default function RouteResultScreen() {
   }
 
   const destination = route.destination[lang];
+  const origin = route.originIsFallback ? t('route.fallbackOrigin') : t('route.yourLocation');
+  const lineLabel = route.lineCode || route.line;
+  const firstFare = route.transfer ? route.fare - (route.transfer.fare ?? 0) : route.fare;
+
+  const steps: Parameters<typeof RouteSteps>[0]['steps'] = route.walkOnly
+    ? [
+        { kind: 'walk', title: t('route.walkTitle', { count: route.totalMinutes }), detail: t('route.walkOnlyDetail') },
+        { kind: 'end', title: destination, detail: t('route.walkOnlyEnd') },
+      ]
+    : [
+        { kind: 'walk', title: t('route.walkTitle', { count: route.walkMinutes }), detail: t('route.walkDetail', { stop: route.boardStop }) },
+        { kind: 'ride', title: t('route.boardTitle', { line: lineLabel }), detail: t('route.boardDetail', { fare: formatFare(firstFare) }) },
+        ...(route.transfer
+          ? [
+              {
+                kind: 'ride' as const,
+                title: t('route.transferTitle', { line: route.transfer.lineCode }),
+                detail: t('route.transferDetail', { stop: route.transfer.boardStop, fare: formatFare(route.transfer.fare ?? 0) }),
+              },
+            ]
+          : []),
+        { kind: 'end', title: t('route.alightTitle', { stop: route.alightStop }), detail: t('route.alightDetail') },
+      ];
 
   return (
     <View style={styles.screen}>
@@ -51,10 +84,10 @@ export default function RouteResultScreen() {
 
       <View style={[styles.top, { top: insets.top + spacing.s2 }]}>
         <Button variant="icon" icon="chevL" accessibilityLabel={t('common.a11y.back')} onPress={goBack} />
-        <View style={styles.trip} accessible accessibilityLabel={`${t('route.yourLocation')} → ${destination}`}>
+        <View style={styles.trip} accessible accessibilityLabel={`${origin} → ${destination}`}>
           <View style={styles.userDot} />
           <Text style={styles.tripFrom} numberOfLines={1}>
-            {t('route.yourLocation')}
+            {origin}
           </Text>
           <Icon name="chevR" size="sm" color={colors.navy500} />
           <Text style={styles.tripTo} numberOfLines={1}>
@@ -65,40 +98,37 @@ export default function RouteResultScreen() {
 
       <BottomSheet onHeight={setSheetHeight}>
         <View style={styles.header}>
-          <LineBadge line={route.line} vehicle={route.vehicle} />
+          {route.walkOnly ? (
+            <View style={styles.walkBadge} aria-hidden>
+              <Icon name="walk" color={colors.onBrand} />
+            </View>
+          ) : (
+            <LineBadge line={route.line} vehicle={route.vehicle} />
+          )}
           <View style={styles.headerText}>
             <Text style={styles.title} accessibilityRole="header">
               {t('route.title', { destination })}
             </Text>
-            <Text style={styles.sign}>
-              {t('route.signLabel')}: <Text style={styles.signValue}>{route.sign}</Text>
-            </Text>
+            {!route.walkOnly && (
+              <Text style={styles.sign}>
+                {lineLabel} · <Text style={styles.signValue}>{route.sign}</Text>
+              </Text>
+            )}
           </View>
         </View>
 
+        {route.isTest && (
+          <View style={[styles.block, styles.testRow]}>
+            <Badge label={t('lines.testBadge')} variant="status" icon="flag" />
+            <Text style={styles.testText}>{t('route.testNotice')}</Text>
+          </View>
+        )}
+
         <StatTiles fare={route.fare} minutes={route.totalMinutes} stops={route.stopCount - 1} style={styles.block} />
 
-        <RouteSteps
-          style={styles.block}
-          steps={[
-            {
-              kind: 'walk',
-              title: t('route.walkTitle', { count: route.walkMinutes }),
-              detail: t('route.walkDetail', { stop: route.boardStop }),
-            },
-            {
-              kind: 'ride',
-              title: t('route.boardTitle', { line: route.line }),
-              detail: t('route.boardDetail', { fare: formatFare(route.fare) }),
-            },
-            {
-              kind: 'end',
-              title: t('route.alightTitle', { stop: route.alightStop }),
-              detail: t('route.alightDetail'),
-            },
-          ]}
-        />
+        <RouteSteps style={styles.block} steps={steps} />
 
+        {!route.walkOnly && (
         <Button
           block
           icon="locate"
@@ -106,6 +136,7 @@ export default function RouteResultScreen() {
           style={styles.block}
           onPress={() => router.push({ pathname: '/route/tracking', params: { placeId: route.placeId } })}
         />
+        )}
 
         {saved && (
           <View style={styles.saved}>
@@ -148,6 +179,16 @@ const styles = StyleSheet.create({
   title: { ...typography.title, color: colors.ink },
   sign: { ...typography.label, color: colors.inkMuted, marginTop: 2 },
   signValue: { fontFamily: fonts.extrabold, color: colors.navy700 },
+  walkBadge: {
+    width: 56,
+    height: 56,
+    borderRadius: radius.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.navy900,
+  },
+  testRow: { gap: spacing.s2 },
+  testText: { ...typography.label, fontSize: 13, color: colors.inkMuted },
   block: { marginTop: spacing.s5 },
   saved: {
     flexDirection: 'row',

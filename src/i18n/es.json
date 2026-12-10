@@ -51,7 +51,14 @@
     "startTracking": "Iniciar seguimiento",
     "savedOffline": "Ruta guardada para usar sin internet",
     "notFound": "No encontramos una ruta hacia ese lugar.",
-    "backHome": "Volver al inicio"
+    "backHome": "Volver al inicio",
+    "loading": "Calculando la mejor ruta…",
+    "fallbackOrigin": "Parque Pino (ejemplo)",
+    "transferTitle": "Transborda a la Línea {{line}}",
+    "transferDetail": "En el paradero {{stop}} · paga {{fare}}",
+    "walkOnlyDetail": "Está cerca: no necesitas combi",
+    "walkOnlyEnd": "Llegas caminando",
+    "testNotice": "Ruta de prueba: los recorridos de las combis aún no están verificados en campo."
   },
   "trip": {
     "getOffNext": "Baja en el próximo paradero",
