@@ -144,7 +144,15 @@
     "fareUnknown": "Por confirmar",
     "pathMissing": "Todavía no tenemos el recorrido de esta ruta en el mapa: lo estamos mapeando en campo. ¿La conoces? Ayúdanos con un reporte.",
     "source": "Fuente: {{source}}",
-    "notFound": "No encontramos esa ruta."
+    "notFound": "No encontramos esa ruta.",
+    "testBadge": "De prueba",
+    "testNotice": "Recorrido de prueba: lo trazamos a partir de las calles de la ruta y todavía no lo verificamos en campo. Puede no coincidir con el recorrido real de la combi.",
+    "direction": "Sentido",
+    "directionIda": "Ida",
+    "directionVuelta": "Vuelta",
+    "mainStops": "Paraderos principales",
+    "streets": "Calles",
+    "mapA11y": "Mapa del recorrido de {{code}}, sentido {{direction}}"
   },
   "profile": {
     "title": "Perfil",

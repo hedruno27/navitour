@@ -1,11 +1,14 @@
 import { router, useLocalSearchParams } from 'expo-router';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Button, Icon, LineBadge } from '@/components';
-import { getLine, lineNumber, lineVehicle } from '@/features/lines/use-lines';
-import { colors, radius, spacing, typography } from '@/theme/tokens';
+import { Badge, Button, Icon, LineBadge } from '@/components';
+import { NaviMap } from '@/components/map/navi-map';
+import { getLine, getLinePaths, lineNumber, lineVehicle } from '@/features/lines/use-lines';
+import { colors, radius, size, spacing, typography } from '@/theme/tokens';
+import type { LineDirection, LinePaths } from '@/types/line';
 import { formatFare } from '@/utils/format';
 
 /** Ficha de una ruta autorizada: empresa, extremos, frecuencia, flota, tarifa y recorrido. */
@@ -14,6 +17,7 @@ export default function LineDetailScreen() {
   const insets = useSafeAreaInsets();
   const { code } = useLocalSearchParams<{ code: string }>();
   const line = getLine(code);
+  const paths = line ? getLinePaths(line.code) : null;
 
   const close = () => (router.canGoBack() ? router.back() : router.replace('/lines'));
 
@@ -51,6 +55,8 @@ export default function LineDetailScreen() {
           </View>
         </View>
 
+        {paths?.status === 'test' && <Badge label={t('lines.testBadge')} variant="status" icon="flag" />}
+
         <View style={styles.ends}>
           <End kind="from" label={t('lines.from')} name={line.origin} />
           <View style={styles.endsLine} />
@@ -66,7 +72,9 @@ export default function LineDetailScreen() {
           ))}
         </View>
 
-        {!line.hasPath && (
+        {paths ? (
+          <LineMap code={line.code} paths={paths} />
+        ) : (
           <View style={styles.notice}>
             <Icon name="mapDl" color={colors.teal700} />
             <Text style={styles.noticeText}>{t('lines.pathMissing')}</Text>
@@ -83,6 +91,84 @@ export default function LineDetailScreen() {
 
         <Text style={styles.source}>{t('lines.source', { source: line.source })}</Text>
       </ScrollView>
+    </View>
+  );
+}
+
+/** Mapa del recorrido con selector de sentido, aviso «de prueba» y paraderos principales. */
+function LineMap({ code, paths }: { code: string; paths: LinePaths }) {
+  const { t } = useTranslation();
+  const available = (['ida', 'vuelta'] as const).filter((d) => paths.directions[d]);
+  const [direction, setDirection] = useState<LineDirection>(available[0] ?? 'ida');
+  const current = paths.directions[direction];
+  const label = (d: LineDirection) => t(d === 'ida' ? 'lines.directionIda' : 'lines.directionVuelta');
+
+  const route = useMemo(() => {
+    if (!current || current.path.length < 2) return null;
+    const first = current.path[0]!;
+    const last = current.path[current.path.length - 1]!;
+    return {
+      geometry: {
+        walkToBoard: [],
+        ride: current.path,
+        walkToDestination: [],
+        stops: [first, ...current.mainStops.map((s) => s.coord), last],
+      },
+      destination: last,
+    };
+  }, [current]);
+
+  if (!current || !route) return null;
+
+  return (
+    <View style={styles.mapSection}>
+      {available.length > 1 && (
+        <View style={styles.segmented} accessibilityRole="radiogroup" accessibilityLabel={t('lines.direction')}>
+          {available.map((d) => {
+            const selected = d === direction;
+            return (
+              <Pressable
+                key={d}
+                onPress={() => setDirection(d)}
+                accessibilityRole="radio"
+                accessibilityState={{ selected }}
+                style={[styles.segment, selected && styles.segmentSelected]}>
+                <Text style={[styles.segmentLabel, selected && styles.segmentLabelSelected]}>{label(d)}</Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      )}
+
+      <View style={styles.map} accessible accessibilityLabel={t('lines.mapA11y', { code, direction: label(direction) })}>
+        <NaviMap center={route.geometry.ride[0]!} route={route} topInset={spacing.s6} />
+      </View>
+
+      {paths.status === 'test' && (
+        <View style={[styles.notice, styles.noticeTest]}>
+          <Icon name="flag" color={colors.navy900} />
+          <Text style={styles.noticeText}>{t('lines.testNotice')}</Text>
+        </View>
+      )}
+
+      {current.mainStops.length > 0 && (
+        <View style={styles.block}>
+          <Text style={styles.factLabel}>{t('lines.mainStops')}</Text>
+          {current.mainStops.map((s) => (
+            <View key={s.name} style={styles.stopRow}>
+              <View style={styles.stopDot} />
+              <Text style={styles.stopName}>{s.name}</Text>
+            </View>
+          ))}
+        </View>
+      )}
+
+      {direction === 'ida' && paths.streets && (
+        <View style={styles.block}>
+          <Text style={styles.factLabel}>{t('lines.streets')}</Text>
+          <Text style={styles.streets}>{paths.streets}</Text>
+        </View>
+      )}
     </View>
   );
 }
@@ -127,5 +213,27 @@ const styles = StyleSheet.create({
     backgroundColor: colors.teal100,
   },
   noticeText: { ...typography.label, flex: 1, color: colors.ink },
+  noticeTest: { backgroundColor: colors.sun100 },
+  mapSection: { gap: spacing.s3 },
+  segmented: { flexDirection: 'row', gap: spacing.s2 },
+  segment: {
+    flex: 1,
+    minHeight: size.touchMin,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: radius.pill,
+    borderWidth: 1,
+    borderColor: colors.line,
+    backgroundColor: colors.surface,
+  },
+  segmentSelected: { borderColor: colors.teal700, backgroundColor: colors.teal100 },
+  segmentLabel: { ...typography.headline, fontSize: 16, color: colors.inkMuted },
+  segmentLabelSelected: { color: colors.teal700 },
+  map: { height: 280, borderRadius: radius.md, overflow: 'hidden', backgroundColor: colors.surface2 },
+  block: { gap: spacing.s2 },
+  stopRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.s3 },
+  stopDot: { width: 12, height: 12, borderRadius: 6, borderWidth: 3, borderColor: colors.navy900, backgroundColor: colors.surface },
+  stopName: { ...typography.body, flex: 1, color: colors.ink },
+  streets: { ...typography.body, color: colors.ink },
   source: { ...typography.label, fontSize: 13, color: colors.inkMuted, textAlign: 'center' },
 });

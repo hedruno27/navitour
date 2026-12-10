@@ -23,6 +23,8 @@ export type Line = {
   vehicle: Vehicle;
   /** Tarifa en soles (adulto); `null` si aún no está confirmada. */
   fare: number | null;
+  /** `false` = recorrido DE PRUEBA (trazado sin verificar en campo). Si falta, se asume de prueba. */
+  verified?: boolean;
   /** Minutos entre combis; la espera esperada es la mitad. */
   headwayMinutes?: number;
   /** Paraderos en orden de recorrido (al menos 2). */

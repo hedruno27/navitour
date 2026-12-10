@@ -36,6 +36,8 @@ export type NaviMapProps = {
   dimmed?: boolean;
   /** Alto de la hoja inferior: la cámara deja ese espacio libre abajo. */
   bottomInset?: number;
+  /** Espacio libre arriba al encuadrar (buscador flotante). Por defecto 150. */
+  topInset?: number;
   ref?: Ref<NaviMapHandle>;
 };
 
@@ -49,7 +51,18 @@ export function NaviMap(props: NaviMapProps) {
 
 const TOP_UI = 150; // buscador / avisos que flotan arriba
 
-function MapboxMap({ center, zoom = 15, userCoord, showUser, pins, route, dimmed, bottomInset = 0, ref }: NaviMapProps) {
+function MapboxMap({
+  center,
+  zoom = 15,
+  userCoord,
+  showUser,
+  pins,
+  route,
+  dimmed,
+  bottomInset = 0,
+  topInset = TOP_UI,
+  ref,
+}: NaviMapProps) {
   const M = mapbox!;
   const camera = useRef<ComponentRef<typeof M.Camera>>(null);
 
@@ -67,12 +80,12 @@ function MapboxMap({ center, zoom = 15, userCoord, showUser, pins, route, dimmed
     return {
       ne: [Math.max(...lngs), Math.max(...lats)] as Coord,
       sw: [Math.min(...lngs), Math.min(...lats)] as Coord,
-      paddingTop: TOP_UI,
+      paddingTop: topInset,
       paddingBottom: bottomInset + 40,
       paddingLeft: 48,
       paddingRight: 48,
     };
-  }, [route, bottomInset]);
+  }, [route, bottomInset, topInset]);
 
   const ornament = { bottom: bottomInset + 8, left: 8 };
 
@@ -90,7 +103,7 @@ function MapboxMap({ center, zoom = 15, userCoord, showUser, pins, route, dimmed
           defaultSettings={{ centerCoordinate: center, zoomLevel: zoom }}
           {...(bounds
             ? { bounds, animationDuration: 500 }
-            : { padding: { paddingTop: TOP_UI, paddingBottom: bottomInset }, animationDuration: 300 })}
+            : { padding: { paddingTop: topInset, paddingBottom: bottomInset }, animationDuration: 300 })}
         />
 
         {showUser && <M.LocationPuck pulsing={{ isEnabled: true, color: mapStyle.userDot.color }} />}

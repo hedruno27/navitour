@@ -8,8 +8,9 @@ import { Icon, type IconName } from './icon/icon';
  * neutral: Anuncio Básico (todo lo patrocinado se marca).
  * featured: Anuncio Destacado. teal: función activa. navy: Premium.
  * accent: Premium sobre fondo navy (cabecera de venta).
+ * status: estado que el usuario debe notar («De prueba», «Sin señal»): fondo sun-100.
  */
-export type BadgeVariant = 'neutral' | 'featured' | 'teal' | 'navy' | 'accent';
+export type BadgeVariant = 'neutral' | 'featured' | 'teal' | 'navy' | 'accent' | 'status';
 
 const VARIANTS: Record<BadgeVariant, { bg: string; fg: string }> = {
   neutral: { bg: colors.surface2, fg: colors.ink },
@@ -17,6 +18,7 @@ const VARIANTS: Record<BadgeVariant, { bg: string; fg: string }> = {
   teal: { bg: colors.teal100, fg: colors.teal700 },
   navy: { bg: colors.navy900, fg: colors.onBrand },
   accent: { bg: colors.teal400, fg: colors.navy900 },
+  status: { bg: colors.sun100, fg: colors.navy900 },
 };
 
 type Props = {

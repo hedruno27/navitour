@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Icon, LineBadge } from '@/components';
-import { lineNumber, lineVehicle, useLines } from '@/features/lines/use-lines';
+import { Badge, Icon, LineBadge } from '@/components';
+import { lineNumber, linePathStatus, lineVehicle, useLines } from '@/features/lines/use-lines';
 import { colors, fonts, radius, size, spacing, typography } from '@/theme/tokens';
 import type { TransitLine } from '@/types/line';
 
@@ -58,11 +58,12 @@ export default function LinesScreen() {
 
 function LineRow({ line }: { line: TransitLine }) {
   const { t } = useTranslation();
+  const isTest = linePathStatus(line.code) === 'test';
   return (
     <Pressable
       onPress={() => router.push({ pathname: '/line/[code]', params: { code: line.code } })}
       accessibilityRole="button"
-      accessibilityLabel={`${line.code}. ${line.origin} → ${line.destination}. ${line.company}`}
+      accessibilityLabel={`${line.code}. ${line.origin} → ${line.destination}. ${line.company}${isTest ? `. ${t('lines.testBadge')}` : ''}`}
       style={({ pressed }) => [styles.row, pressed && styles.pressed]}>
       <LineBadge line={lineNumber(line.code)} vehicle={lineVehicle(line)} small />
       <View style={styles.rowText}>
@@ -73,6 +74,7 @@ function LineRow({ line }: { line: TransitLine }) {
           {line.company}
         </Text>
         {line.headwayMin !== null && <Text style={styles.rowMeta}>{t('lines.every', { count: line.headwayMin })}</Text>}
+        {isTest && <Badge label={t('lines.testBadge')} variant="status" icon="flag" style={styles.rowBadge} />}
       </View>
       <Icon name="chevR" color={colors.navy500} />
     </Pressable>
@@ -102,5 +104,6 @@ const styles = StyleSheet.create({
   rowText: { flex: 1, minWidth: 0 },
   rowTitle: { ...typography.headline, fontSize: 16, color: colors.ink },
   rowMeta: { ...typography.label, fontSize: 13, color: colors.inkMuted },
+  rowBadge: { marginTop: spacing.s1 },
   empty: { ...typography.body, color: colors.inkMuted, paddingVertical: spacing.s6, textAlign: 'center' },
 });

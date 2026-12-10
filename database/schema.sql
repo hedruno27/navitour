@@ -6,3 +6,4 @@
 
 \ir migrations/001_esquema_inicial.sql
 \ir migrations/002_recorridos_y_red.sql
+\ir migrations/003_recorridos_de_prueba.sql

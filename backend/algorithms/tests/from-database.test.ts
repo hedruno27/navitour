@@ -11,7 +11,7 @@ const dbJson = {
   stops: stops.map((s) => ({ id: s.id, name: s.name, coord: [...s.coord] })),
   lines: [
     {
-      id: 'A:ida', code: 'A', sign: null, vehicle: 'camioneta_rural', fare: 1, headwayMinutes: 4, speedKmh: 20,
+      id: 'A:ida', code: 'A', sign: null, vehicle: 'camioneta_rural', fare: 1, headwayMinutes: 4, speedKmh: 20, verified: true,
       stopIds: [...lineA.stopIds], pathMeters: [0, 700, 1400, 2100, 2800],
     },
     {
@@ -42,6 +42,14 @@ describe('networkFromDatabase', () => {
     const conB = planJourney(graph, coordOf('A0'), coordOf('B4'));
     assert.equal(conB?.transfers, 1);
     assert.equal(conB?.totalFare, null);
+  });
+
+  it('marca el viaje como de prueba si alguna combi no tiene recorrido verificado', () => {
+    const graph = buildGraph(networkFromDatabase(dbJson));
+    assert.equal(planJourney(graph, coordOf('A0'), coordOf('A4'))?.verified, true);
+    const conB = planJourney(graph, coordOf('A0'), coordOf('B4'));
+    assert.equal(conB?.verified, false);
+    assert.deepEqual(conB?.legs.filter((l) => l.kind === 'ride').map((l) => l.verified), [true, false]);
   });
 
   it('rechaza datos mal formados', () => {

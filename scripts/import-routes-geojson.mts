@@ -1,5 +1,9 @@
 // Importa los recorridos (GeoJSON, un LineString por ruta y sentido) y genera:
 //   database/seeds/002_puno_recorridos.sql → recorridos + paraderos sugeridos + orden de paraderos
+//   src/features/lines/data/puno-paths.json → recorridos simplificados para la app (mientras no exista la API)
+//
+// Solo entran las rutas del catálogo del Plan Regulador. Todos los recorridos quedan DE PRUEBA
+// (route_paths.verified = false) y nunca pisan uno ya verificado en campo.
 //
 // El GeoJSON no trae paraderos (en Puno la combi para casi en cualquier esquina). Se sugiere uno
 // cada STOP_SPACING_M metros sobre cada recorrido; si ya hay un paradero a menos de MERGE_RADIUS_M
@@ -18,6 +22,9 @@ const GEOJSON_PATH = 'database/seeds/data/puno_rutas_rtu_osm.geojson';
 const CATALOG_PATH = 'src/features/lines/data/puno-lines.json';
 const NAMED_PATH = 'database/seeds/data/paraderos_puno.geojson';
 const SQL_PATH = 'database/seeds/002_puno_recorridos.sql';
+const APP_JSON_PATH = 'src/features/lines/data/puno-paths.json';
+/** Tolerancia de simplificación para la app (metros): suficiente para dibujar, mucho más liviano. */
+const APP_SIMPLIFY_M = 6;
 const CITY = 'puno';
 const SOURCE = 'osm';
 const STOP_SPACING_M = 350;
@@ -282,7 +289,8 @@ const out: string[] = [
     .join(',\n'),
   `) AS v(code, direction, geojson, source, corridor, streets) ON r.code = v.code AND r.city_id = ${sql(CITY)}`,
   'ON CONFLICT (route_id, direction) DO UPDATE SET',
-  '  geom = EXCLUDED.geom, source = EXCLUDED.source, corridor = EXCLUDED.corridor, streets = EXCLUDED.streets;',
+  '  geom = EXCLUDED.geom, source = EXCLUDED.source, corridor = EXCLUDED.corridor, streets = EXCLUDED.streets',
+  '  WHERE NOT route_paths.verified; -- un recorrido verificado en campo no se reemplaza',
   '',
   'CREATE TEMP TABLE gen_stops (k INTEGER PRIMARY KEY, name TEXT NOT NULL, source TEXT NOT NULL, lng FLOAT8, lat FLOAT8, id INTEGER) ON COMMIT DROP;',
   'INSERT INTO gen_stops (k, name, source, lng, lat) VALUES',
@@ -313,8 +321,60 @@ const out: string[] = [
 mkdirSync(dirname(SQL_PATH), { recursive: true });
 writeFileSync(SQL_PATH, out.join('\n'));
 
-console.log(`✔ ${paths.length} recorridos de ${codes.length} rutas`);
+// --- JSON para la app ---------------------------------------------------------
+/** Douglas-Peucker en metros (proyección local). */
+function simplify(coords: Coord[], tolerance: number): Coord[] {
+  if (coords.length <= 2) return coords;
+  const kx = 111_320 * Math.cos((coords[0]![1] * Math.PI) / 180);
+  const ky = 110_574;
+  const keep = new Uint8Array(coords.length);
+  keep[0] = keep[coords.length - 1] = 1;
+  const stack: [number, number][] = [[0, coords.length - 1]];
+  while (stack.length) {
+    const [i, j] = stack.pop()!;
+    const ax = coords[i]![0] * kx, ay = coords[i]![1] * ky;
+    const dx = coords[j]![0] * kx - ax, dy = coords[j]![1] * ky - ay;
+    const len = Math.hypot(dx, dy);
+    let worst = -1;
+    let worstD = tolerance;
+    for (let k = i + 1; k < j; k++) {
+      const px = coords[k]![0] * kx - ax, py = coords[k]![1] * ky - ay;
+      const d = len > 0 ? Math.abs(dx * py - dy * px) / len : Math.hypot(px, py);
+      if (d > worstD) { worst = k; worstD = d; }
+    }
+    if (worst >= 0) {
+      keep[worst] = 1;
+      stack.push([i, worst], [worst, j]);
+    }
+  }
+  return coords.filter((_, k) => keep[k]).map(([lng, lat]) => [Math.round(lng * 1e5) / 1e5, Math.round(lat * 1e5) / 1e5]);
+}
+
+const stopByK = new Map(stops.map((st) => [st.k, st]));
+const appLines: Record<string, { status: 'test'; corridor?: string; streets?: string; directions: Record<string, { path: Coord[]; mainStops: { name: string; coord: Coord }[] }> }> = {};
+for (const path of [...paths].sort((a, b) => a.code.localeCompare(b.code))) {
+  const entry = (appLines[path.code] ??= { status: 'test', directions: {} });
+  if (path.direction === 'ida') {
+    entry.corridor = path.corridor;
+    entry.streets = path.streets;
+  }
+  const mainStops = routeStops
+    .filter((rs) => rs.code === path.code && rs.direction === path.direction)
+    .map((rs) => stopByK.get(rs.k)!)
+    .filter((st) => st.name !== null)
+    .map((st) => ({ name: st.name!, coord: st.coord }));
+  entry.directions[path.direction] = { path: simplify(path.coords, APP_SIMPLIFY_M), mainStops };
+}
+mkdirSync(dirname(APP_JSON_PATH), { recursive: true });
+writeFileSync(
+  APP_JSON_PATH,
+  JSON.stringify({ city: CITY, source: GEOJSON_PATH, status: 'test', lines: appLines }) + '\n',
+);
+const appPoints = Object.values(appLines).flatMap((l) => Object.values(l.directions)).reduce((n, d) => n + d.path.length, 0);
+
+console.log(`✔ ${paths.length} recorridos de ${codes.length} rutas (DE PRUEBA)`);
 console.log(`  ${named.length} paraderos con nombre (${namedUsed.size} sobre algún recorrido)`);
 console.log(`  ${stops.length - named.length} paraderos sugeridos · ${routeStops.length} paradas en total (${reused} compartidas)`);
 for (const w of warnings) console.log(`  ⚠ ${w}`);
 console.log(`  → ${SQL_PATH}`);
+console.log(`  → ${APP_JSON_PATH} (${appPoints} puntos, simplificado a ${APP_SIMPLIFY_M} m)`);

@@ -144,7 +144,15 @@
     "fareUnknown": "To be confirmed",
     "pathMissing": "We don’t have this route on the map yet: we’re mapping it on the street. Know it? Help us with a report.",
     "source": "Source: {{source}}",
-    "notFound": "We couldn’t find that route."
+    "notFound": "We couldn’t find that route.",
+    "testBadge": "Test route",
+    "testNotice": "Test route: we traced it from the route's street list and haven't verified it on the ground yet. It may not match the combi's real path.",
+    "direction": "Direction",
+    "directionIda": "Outbound",
+    "directionVuelta": "Return",
+    "mainStops": "Main stops",
+    "streets": "Streets",
+    "mapA11y": "Map of the {{code}} route, {{direction}} direction"
   },
   "profile": {
     "title": "Profile",

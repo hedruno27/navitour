@@ -40,6 +40,8 @@ export type RideLeg = {
   sign?: string;
   vehicle: Vehicle;
   fare: number | null;
+  /** `false` si el recorrido de esta combi es de prueba (sin verificar en campo). */
+  verified: boolean;
   boardStopId: string;
   alightStopId: string;
   /** Paraderos recorridos, incluidos los de subida y bajada. */
@@ -59,6 +61,8 @@ export type Journey = {
   totalFare: number | null;
   walkMeters: number;
   transfers: number;
+  /** `true` solo si todas las combis del viaje tienen recorrido verificado. */
+  verified: boolean;
   /** Costo generalizado minimizado (incluye penalizaciones). */
   cost: number;
   algorithm: Algorithm;
@@ -166,6 +170,7 @@ function toJourney(
           sign: line.sign,
           vehicle: line.vehicle,
           fare: line.fare,
+          verified: line.verified ?? false,
           boardStopId: stopId,
           alightStopId: stopId,
           stopIds: [stopId],
@@ -193,6 +198,7 @@ function toJourney(
   let totalFare: number | null = 0;
   let walkMeters = 0;
   let rides = 0;
+  let verified = true;
   for (const leg of legs) {
     if (leg.kind === 'walk') {
       totalMinutes += leg.minutes;
@@ -201,6 +207,7 @@ function toJourney(
       totalMinutes += leg.waitMinutes + leg.rideMinutes;
       totalFare = totalFare === null || leg.fare === null ? null : totalFare + leg.fare;
       rides++;
+      verified &&= leg.verified;
     }
   }
 
@@ -210,6 +217,7 @@ function toJourney(
     totalFare: totalFare === null ? null : Math.round(totalFare * 100) / 100,
     walkMeters,
     transfers: Math.max(0, rides - 1),
+    verified,
     cost: result.cost,
     algorithm,
     settledNodes: result.settled,

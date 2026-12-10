@@ -2,14 +2,26 @@ import { useMemo } from 'react';
 
 import { normalize } from '@/features/places/search';
 import type { Vehicle } from '@/types/route';
-import type { TransitLine } from '@/types/line';
+import type { LinePaths, PathStatus, TransitLine } from '@/types/line';
 
 // PROVISIONAL: copia del catálogo de rutas generada por `npm run db:seed:build` desde
 // database/seeds (la fuente de verdad es PostgreSQL). No se edita a mano: cuando exista
 // la API (src/services/api.ts), este archivo se reemplaza por la consulta al backend.
 import data from './data/puno-lines.json';
+// Recorridos (también provisional): `npm run db:paths:build`. Hoy son todos DE PRUEBA.
+import pathsData from './data/puno-paths.json';
 
 const LINES = data.lines as TransitLine[];
+const PATHS = pathsData.lines as unknown as Record<string, LinePaths>;
+
+/** Recorrido de la ruta en el mapa, si existe. */
+export function getLinePaths(code: string): LinePaths | null {
+  return PATHS[code] ?? null;
+}
+
+export function linePathStatus(code: string): PathStatus {
+  return PATHS[code]?.status ?? 'none';
+}
 
 /** Número visible en la insignia: «RTU-06A» → «06A». */
 export function lineNumber(code: string): string {

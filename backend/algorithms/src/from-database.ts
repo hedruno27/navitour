@@ -13,6 +13,7 @@ export type DatabaseNetwork = {
     fare: number | null;
     headwayMinutes: number | null;
     speedKmh: number | null;
+    verified?: boolean;
     stopIds: string[];
     /** Metros desde el inicio del recorrido, por paradero (puede faltar si no hay recorrido). */
     pathMeters: (number | null)[];
@@ -66,6 +67,7 @@ export function networkFromDatabase(input: unknown): Network & { city: string } 
       vehicle: l.vehicle,
       fare,
       headwayMinutes: l.headwayMinutes ?? undefined,
+      verified: l.verified === true,
       stopIds: l.stopIds,
       segmentMinutes: Array.isArray(l.pathMeters) ? segmentMinutes(l.pathMeters, l.speedKmh) : undefined,
     };
