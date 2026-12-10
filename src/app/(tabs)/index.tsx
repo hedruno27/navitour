@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -14,22 +14,16 @@ import {
   StatusPill,
   type Status,
 } from '@/components';
-import { BusinessPin } from '@/components/map/business-pin';
-import { MapPlaceholder } from '@/components/map/map-placeholder';
+import { NaviMap, type NaviMapHandle } from '@/components/map/navi-map';
 import { MOCK_BUSINESSES } from '@/features/ads/mock-businesses';
 import { useLocationStatus } from '@/features/location/use-location-status';
 import { usePlaces } from '@/features/places/use-places';
 import { PREMIUM_PRICE, usePremium } from '@/features/premium/purchase';
+import { PUNO_CENTER } from '@/services/mapbox';
 import type { Language } from '@/i18n';
 import { colors, fonts, radius, shadows, spacing, typography } from '@/theme/tokens';
 import type { Place } from '@/types/place';
 import { formatFare } from '@/utils/format';
-
-// PROVISIONAL: posición de los pines sobre el mapa de ejemplo. Con Mapbox salen de las coordenadas.
-const PIN_POSITIONS = [
-  { top: '30%', left: '62%' },
-  { top: '22%', left: '18%' },
-] as const;
 
 /** 1 · Inicio y búsqueda: mapa, «¿A dónde vas?», lugares cercanos, estado del GPS. */
 export default function HomeScreen() {
@@ -40,6 +34,9 @@ export default function HomeScreen() {
   const { city, nearby, results, isSearching } = usePlaces(query);
   const lang = i18n.language as Language;
   const isPremium = usePremium();
+  const map = useRef<NaviMapHandle>(null);
+  const [sheetHeight, setSheetHeight] = useState(0);
+  const userCoord = location.status === 'ok' ? location.coords : undefined;
 
   const gps: { status: Status; label: string } =
     location.status === 'ok'
@@ -56,18 +53,25 @@ export default function HomeScreen() {
 
   return (
     <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <MapPlaceholder />
-      {/* Pines de anuncios: nunca con Pase Premium. */}
-      {!isPremium &&
-        MOCK_BUSINESSES.map((b, i) => (
-          <BusinessPin
-            key={b.id}
-            icon={b.icon}
-            label={b.name}
-            style={PIN_POSITIONS[i % PIN_POSITIONS.length]}
-            onPress={() => router.push({ pathname: '/business/[id]', params: { id: b.id } })}
-          />
-        ))}
+      <NaviMap
+        ref={map}
+        center={userCoord ?? PUNO_CENTER}
+        userCoord={userCoord}
+        showUser
+        bottomInset={sheetHeight}
+        // Pines de anuncios: nunca con Pase Premium.
+        pins={
+          isPremium
+            ? []
+            : MOCK_BUSINESSES.map((b) => ({
+                id: b.id,
+                coordinate: b.coordinate,
+                icon: b.icon,
+                label: b.name,
+                onPress: () => router.push({ pathname: '/business/[id]', params: { id: b.id } }),
+              }))
+        }
+      />
 
       <View style={[styles.top, { top: insets.top + spacing.s2 }]}>
         <View style={styles.brandRow}>
@@ -83,15 +87,15 @@ export default function HomeScreen() {
       </View>
 
       <BottomSheet
+        safeBottom={false}
+        onHeight={setSheetHeight}
         floating={
           !isSearching && (
             <Button
               variant="icon"
               icon="locate"
               accessibilityLabel={t('common.a11y.recenter')}
-              onPress={() => {
-                // Con Mapbox: centrar la cámara en la ubicación del usuario.
-              }}
+              onPress={() => map.current?.recenter()}
             />
           )
         }>

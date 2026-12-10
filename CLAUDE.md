@@ -35,8 +35,12 @@ navitour/
 │
 ├── src/
 │   ├── app/                     # Expo Router: pantallas y navegación (file-based routing)
-│   │   ├── _layout.tsx           # Layout raíz: carga la fuente, Stack sin header (no hay tabs)
-│   │   ├── index.tsx             # Pantalla de búsqueda / mapa principal
+│   │   ├── _layout.tsx           # Layout raíz: carga la fuente, Stack sin header
+│   │   ├── (tabs)/               # Barra inferior: Explorar · Rutas · Perfil
+│   │   │   ├── index.tsx         # Explorar: mapa, búsqueda, lugares cercanos
+│   │   │   ├── lines.tsx         # Catálogo de rutas autorizadas (Plan Regulador)
+│   │   │   └── profile.tsx       # Idioma, Pase Premium, reportes, acerca de
+│   │   ├── line/[code].tsx       # Ficha de una ruta autorizada (RTU-06A…)
 │   │   ├── premium.tsx           # Pase Premium (modal): venta + pago fallido
 │   │   ├── report.tsx            # Reporte de cambio de ruta/tarifa/paradero (modal)
 │   │   ├── catalog.tsx           # Solo desarrollo: catálogo de componentes

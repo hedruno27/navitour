@@ -1,3 +1,4 @@
+import type { Coord, RouteGeometry } from './geo';
 import type { Localized } from './place';
 
 export type Vehicle = 'combi' | 'micro';
@@ -22,4 +23,6 @@ export type Route = {
   stopCount: number;
   boardStop: string;
   alightStop: string;
+  destinationCoord: Coord;
+  geometry: RouteGeometry;
 };

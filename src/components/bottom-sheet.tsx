@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, View, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { colors, radius, shadows, spacing } from '@/theme/tokens';
@@ -8,6 +8,10 @@ type Props = {
   children: ReactNode;
   /** Botón que flota sobre el mapa justo encima de la hoja (p. ej. «centrar en mi ubicación»). */
   floating?: ReactNode;
+  /** Avisa el alto de la hoja (para que el mapa deje ese espacio libre). */
+  onHeight?: (height: number) => void;
+  /** false dentro de pestañas: la barra inferior ya respeta el área segura. */
+  safeBottom?: boolean;
   style?: StyleProp<ViewStyle>;
 };
 
@@ -16,10 +20,12 @@ type Props = {
  * Por ahora no se arrastra; el asa es visual. Si hace falta arrastrar, se cambia
  * la implementación aquí sin tocar las pantallas.
  */
-export function BottomSheet({ children, floating, style }: Props) {
+export function BottomSheet({ children, floating, onHeight, safeBottom = true, style }: Props) {
   const insets = useSafeAreaInsets();
   return (
-    <View style={[styles.sheet, { paddingBottom: Math.max(insets.bottom, 0) + 28 }, style]}>
+    <View
+      onLayout={onHeight && ((e: LayoutChangeEvent) => onHeight(e.nativeEvent.layout.height))}
+      style={[styles.sheet, { paddingBottom: (safeBottom ? insets.bottom : 0) + (safeBottom ? 28 : spacing.s4) }, style]}>
       {floating && <View style={styles.floating}>{floating}</View>}
       <View style={styles.handle} />
       {children}

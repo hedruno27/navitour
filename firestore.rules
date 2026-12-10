@@ -1,0 +1,52 @@
+rules_version = '2';
+
+// Reglas de seguridad de Firestore para NaviTour.
+// La app solo CREA calificaciones y reportes; nunca los lee, modifica ni borra.
+// El equipo de datos los revisa desde la consola de Firebase (acceso de administrador).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isPlatform(p) {
+      return p in ['android', 'ios', 'web'];
+    }
+
+    function isLanguage(l) {
+      return l is string && l.size() <= 10;
+    }
+
+    // Calificación de una ruta al llegar (1 a 5 estrellas).
+    match /ratings/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['placeId', 'stars', 'createdAt', 'platform', 'language'])
+        && request.resource.data.placeId is string
+        && request.resource.data.placeId.size() > 0
+        && request.resource.data.placeId.size() <= 100
+        && request.resource.data.stars is int
+        && request.resource.data.stars >= 1
+        && request.resource.data.stars <= 5
+        && request.resource.data.createdAt == request.time
+        && isPlatform(request.resource.data.platform)
+        && isLanguage(request.resource.data.language);
+      allow read, update, delete: if false;
+    }
+
+    // Reporte de cambio de ruta, tarifa o paradero (PRD §5.4). Entra como 'pending'.
+    match /reports/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['placeId', 'kind', 'detail', 'status', 'createdAt', 'platform', 'language'])
+        && (request.resource.data.placeId == null
+            || (request.resource.data.placeId is string && request.resource.data.placeId.size() <= 100))
+        && request.resource.data.kind in ['route', 'fare', 'stop', 'other']
+        && request.resource.data.detail is string
+        && request.resource.data.detail.size() <= 500
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time
+        && isPlatform(request.resource.data.platform)
+        && isLanguage(request.resource.data.language);
+      allow read, update, delete: if false;
+    }
+
+    // Todo lo demás, cerrado.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

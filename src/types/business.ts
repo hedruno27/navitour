@@ -1,3 +1,4 @@
+import type { Coord } from './geo';
 import type { Localized } from './place';
 
 /** Anuncio B2B. Destacado: insignia con estrella y cupón. Básico: insignia «Anuncio», sin cupón. */
@@ -13,6 +14,7 @@ export type Business = {
   /** Acepta mensajes por WhatsApp en el mismo número. */
   whatsapp: boolean;
   open: boolean;
+  coordinate: Coord;
   distanceMeters: number;
   walkMinutes: number;
   icon: 'cup' | 'pin';

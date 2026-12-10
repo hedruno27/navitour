@@ -5,7 +5,7 @@ import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components';
-import { FIELD_CHECK_DAYS, submitReport, type ReportKind } from '@/features/reports/submit';
+import { FIELD_CHECK_DAYS, MAX_DETAIL_LENGTH, submitReport, type ReportKind } from '@/features/reports/submit';
 import { colors, fonts, radius, size, spacing, typography } from '@/theme/tokens';
 
 const KINDS: { kind: ReportKind; key: 'report.optionRoute' | 'report.optionFare' | 'report.optionStop' | 'report.optionOther' }[] = [
@@ -81,7 +81,7 @@ export default function ReportScreen() {
               placeholderTextColor={colors.inkMuted}
               accessibilityLabel={t('report.detailPlaceholder')}
               multiline
-              maxLength={500}
+              maxLength={MAX_DETAIL_LENGTH}
               style={styles.input}
             />
 

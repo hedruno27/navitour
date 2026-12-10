@@ -5,8 +5,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AlightAlert, BottomSheet, Button, Icon, LineBadge, StopProgress } from '@/components';
-import { MapPlaceholder } from '@/components/map/map-placeholder';
-import { RouteOverlayPlaceholder } from '@/components/map/route-overlay-placeholder';
+import { NaviMap } from '@/components/map/navi-map';
 import { FIELD_CHECK_DAYS, submitRating } from '@/features/reports/submit';
 import { useRoute } from '@/features/routing/use-route';
 import { useTripSimulation } from '@/features/routing/use-trip-simulation';
@@ -22,6 +21,7 @@ export default function TrackingScreen() {
   const { route } = useRoute(placeId);
   const trip = useTripSimulation(route);
   const lang = i18n.language as Language;
+  const [sheetHeight, setSheetHeight] = useState(0);
 
   const goHome = () => router.dismissTo('/');
   const report = () => router.push({ pathname: '/report', params: { placeId } });
@@ -39,8 +39,12 @@ export default function TrackingScreen() {
 
   return (
     <View style={styles.screen}>
-      <MapPlaceholder showUser={false} />
-      <RouteOverlayPlaceholder stopCount={route.stopCount} />
+      <NaviMap
+        center={route.destinationCoord}
+        showUser
+        route={{ geometry: route.geometry, destination: route.destinationCoord }}
+        bottomInset={sheetHeight}
+      />
 
       <View style={[styles.top, { top: insets.top + spacing.s2 }]}>
         {trip.arrived ? (
@@ -61,9 +65,9 @@ export default function TrackingScreen() {
       </View>
 
       {trip.arrived ? (
-        <ArrivedSheet placeId={route.placeId} onReport={report} onDone={goHome} />
+        <ArrivedSheet placeId={route.placeId} onReport={report} onDone={goHome} onHeight={setSheetHeight} />
       ) : (
-        <BottomSheet>
+        <BottomSheet onHeight={setSheetHeight}>
           <View style={styles.header}>
             <LineBadge line={route.line} vehicle={route.vehicle} small />
             <View style={styles.headerText}>
@@ -93,7 +97,14 @@ export default function TrackingScreen() {
   );
 }
 
-function ArrivedSheet({ placeId, onReport, onDone }: { placeId: string; onReport: () => void; onDone: () => void }) {
+type ArrivedSheetProps = {
+  placeId: string;
+  onReport: () => void;
+  onDone: () => void;
+  onHeight: (height: number) => void;
+};
+
+function ArrivedSheet({ placeId, onReport, onDone, onHeight }: ArrivedSheetProps) {
   const { t } = useTranslation();
   const [stars, setStars] = useState(0);
   const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle');
@@ -110,7 +121,7 @@ function ArrivedSheet({ placeId, onReport, onDone }: { placeId: string; onReport
 
   if (state === 'sent') {
     return (
-      <BottomSheet>
+      <BottomSheet onHeight={onHeight}>
         <Text style={styles.title}>{t('trip.thanks')}</Text>
         <Button block label={t('route.backHome')} onPress={onDone} style={styles.block} />
       </BottomSheet>
@@ -118,7 +129,7 @@ function ArrivedSheet({ placeId, onReport, onDone }: { placeId: string; onReport
   }
 
   return (
-    <BottomSheet>
+    <BottomSheet onHeight={onHeight}>
       <Text style={styles.title} accessibilityRole="header">
         {t('trip.rateTitle')}
       </Text>

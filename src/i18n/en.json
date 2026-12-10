@@ -116,5 +116,47 @@
     "detailPlaceholder": "Tell us what you saw (optional)",
     "send": "Send report",
     "sent": "Thanks! Our team checks it on the street within {{count}} days."
+  },
+  "tabs": {
+    "explore": "Explore",
+    "lines": "Routes",
+    "profile": "Profile"
+  },
+  "lines": {
+    "title": "Puno routes",
+    "count_one": "{{count}} authorized route",
+    "count_other": "{{count}} authorized routes",
+    "searchPlaceholder": "Code, company or area",
+    "empty": "We couldn’t find routes for “{{query}}”.",
+    "every": "Every {{count}} min",
+    "fleet_one": "{{count}} vehicle",
+    "fleet_other": "{{count}} vehicles",
+    "distanceValue": "{{km}} km",
+    "speedValue": "{{count}} km/h",
+    "from": "From",
+    "to": "To",
+    "company": "Company",
+    "frequency": "Frequency",
+    "fleetLabel": "Fleet",
+    "distanceLabel": "Length",
+    "speed": "Speed",
+    "fare": "Fare",
+    "fareUnknown": "To be confirmed",
+    "pathMissing": "We don’t have this route on the map yet: we’re mapping it on the street. Know it? Help us with a report.",
+    "source": "Source: {{source}}",
+    "notFound": "We couldn’t find that route."
+  },
+  "profile": {
+    "title": "Profile",
+    "language": "Language",
+    "premiumInactive": "Not active · {{price}} for {{count}} days",
+    "premiumActive": "Active",
+    "seeBenefits": "See benefits",
+    "help": "Help",
+    "reportChange": "Report a route, fare or stop change",
+    "about": "About",
+    "version": "Version {{version}}",
+    "dataSource": "Routes: Route Regulation Plan, Provincial Municipality of Puno.",
+    "catalog": "Component catalog (development)"
   }
 }

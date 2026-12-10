@@ -1,10 +1,12 @@
 import * as Location from 'expo-location';
 import { useEffect, useState } from 'react';
 
+import type { Coord } from '@/types/geo';
+
 export type LocationState =
   | { status: 'searching' }
   | { status: 'denied' }
-  | { status: 'ok'; coords: { latitude: number; longitude: number } };
+  | { status: 'ok'; coords: Coord };
 
 /**
  * Pide permiso de ubicación (solo mientras se usa la app) y sigue la posición.
@@ -27,7 +29,7 @@ export function useLocationStatus(): LocationState {
         }
         subscription = await Location.watchPositionAsync(
           { accuracy: Location.Accuracy.Balanced, distanceInterval: 20 },
-          ({ coords }) => setState({ status: 'ok', coords: { latitude: coords.latitude, longitude: coords.longitude } }),
+          ({ coords }) => setState({ status: 'ok', coords: [coords.longitude, coords.latitude] }),
         );
         if (cancelled) subscription.remove();
       } catch {
