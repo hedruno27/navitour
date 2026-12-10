@@ -79,10 +79,14 @@ navitour/
 │   │   └── package.json
 │   └── algorithms/                        # Implementación Dijkstra/A* (independiente, testeable)
 │       ├── src/
-│       │   ├── graph.ts
+│       │   ├── graph.ts                     # Red (paraderos + líneas) → grafo de transporte
+│       │   ├── search.ts                     # Búsqueda del mejor primero (núcleo común)
 │       │   ├── dijkstra.ts
-│       │   └── astar.ts
-│       └── tests/
+│       │   ├── astar.ts
+│       │   ├── planner.ts                     # planJourney: origen/destino → tramos a pie y en combi
+│       │   └── heap.ts, geo.ts, spatial-index.ts, types.ts, index.ts
+│       ├── tests/                              # node:test + fixtures (red de juguete, ciudad sintética)
+│       └── bench/benchmark.ts                   # Meta < 2 s
 │
 ├── database/
 │   ├── migrations/                         # Migraciones PostgreSQL/PostGIS

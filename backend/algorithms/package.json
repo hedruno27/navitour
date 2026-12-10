@@ -1,0 +1,28 @@
+{
+  "name": "@navitour/algorithms",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cálculo de la ruta óptima en combi (Dijkstra / A*) para NaviTour. Sin dependencias de Firebase ni Expo.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"tests/**/*.test.ts\"",
+    "benchmark": "node bench/benchmark.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "~6.0.3"
+  }
+}

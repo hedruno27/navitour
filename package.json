@@ -54,7 +54,10 @@
     "db:seed:build": "node scripts/import-routes-csv.mts",
     "migrate": "docker compose exec -T db psql -U navitour -d navitour -v ON_ERROR_STOP=1 -f /database/schema.sql",
     "seed": "docker compose exec -T db psql -U navitour -d navitour -v ON_ERROR_STOP=1 -f /database/seeds/001_puno_plan_regulador.sql",
-    "db:coverage": "docker compose exec -T db psql -U navitour -d navitour -v ON_ERROR_STOP=1 -c \"SELECT * FROM route_coverage ORDER BY code\""
+    "db:coverage": "docker compose exec -T db psql -U navitour -d navitour -v ON_ERROR_STOP=1 -c \"SELECT * FROM route_coverage ORDER BY code\"",
+    "algo:install": "npm --prefix backend/algorithms install",
+    "algo:test": "npm --prefix backend/algorithms test",
+    "algo:benchmark": "npm --prefix backend/algorithms run benchmark"
   },
   "private": true
 }
