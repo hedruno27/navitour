@@ -12,7 +12,7 @@
       "speedKmh": 22,
       "fleetSize": 21,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -26,7 +26,7 @@
       "speedKmh": 24,
       "fleetSize": 20,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -40,7 +40,7 @@
       "speedKmh": 26,
       "fleetSize": 8,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -54,7 +54,7 @@
       "speedKmh": 17,
       "fleetSize": 17,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -68,7 +68,7 @@
       "speedKmh": 20,
       "fleetSize": 18,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -82,7 +82,7 @@
       "speedKmh": 22,
       "fleetSize": 21,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -96,7 +96,7 @@
       "speedKmh": 26,
       "fleetSize": 11,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -110,7 +110,7 @@
       "speedKmh": 20,
       "fleetSize": 9,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -124,7 +124,7 @@
       "speedKmh": 20,
       "fleetSize": 11,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -138,7 +138,7 @@
       "speedKmh": 26,
       "fleetSize": 7,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -152,7 +152,7 @@
       "speedKmh": 20,
       "fleetSize": 6,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -166,7 +166,7 @@
       "speedKmh": 20,
       "fleetSize": 9,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -180,7 +180,7 @@
       "speedKmh": 17,
       "fleetSize": 15,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -194,7 +194,7 @@
       "speedKmh": 17,
       "fleetSize": 16,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -208,7 +208,7 @@
       "speedKmh": 17,
       "fleetSize": 10,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -222,7 +222,7 @@
       "speedKmh": 24,
       "fleetSize": 26,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -236,7 +236,7 @@
       "speedKmh": 21,
       "fleetSize": 22,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -250,7 +250,7 @@
       "speedKmh": 20,
       "fleetSize": 36,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -264,7 +264,7 @@
       "speedKmh": 20,
       "fleetSize": 10,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -278,7 +278,7 @@
       "speedKmh": 20,
       "fleetSize": 33,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -292,7 +292,7 @@
       "speedKmh": 24,
       "fleetSize": 19,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -306,7 +306,7 @@
       "speedKmh": 20,
       "fleetSize": 31,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -320,7 +320,7 @@
       "speedKmh": 20,
       "fleetSize": 12,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -334,7 +334,7 @@
       "speedKmh": 22,
       "fleetSize": 16,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -348,7 +348,7 @@
       "speedKmh": 26,
       "fleetSize": 15,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -362,7 +362,7 @@
       "speedKmh": 22,
       "fleetSize": 23,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -376,7 +376,7 @@
       "speedKmh": 17,
       "fleetSize": 26,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -390,7 +390,7 @@
       "speedKmh": 26,
       "fleetSize": 7,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -404,7 +404,7 @@
       "speedKmh": 24,
       "fleetSize": 19,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -418,7 +418,7 @@
       "speedKmh": 22,
       "fleetSize": 10,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -432,7 +432,7 @@
       "speedKmh": 22,
       "fleetSize": 21,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -446,7 +446,7 @@
       "speedKmh": 26,
       "fleetSize": 9,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -460,7 +460,7 @@
       "speedKmh": 20,
       "fleetSize": 13,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -474,7 +474,7 @@
       "speedKmh": 24,
       "fleetSize": 12,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -488,7 +488,7 @@
       "speedKmh": 26,
       "fleetSize": 17,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -502,7 +502,7 @@
       "speedKmh": 26,
       "fleetSize": 7,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -516,7 +516,7 @@
       "speedKmh": 22,
       "fleetSize": 23,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -530,7 +530,7 @@
       "speedKmh": 22,
       "fleetSize": 12,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -544,7 +544,7 @@
       "speedKmh": 17,
       "fleetSize": 13,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -558,7 +558,7 @@
       "speedKmh": 20,
       "fleetSize": 14,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -572,7 +572,7 @@
       "speedKmh": 26,
       "fleetSize": 9,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -586,7 +586,7 @@
       "speedKmh": 26,
       "fleetSize": 9,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -600,7 +600,7 @@
       "speedKmh": 20,
       "fleetSize": 17,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -614,7 +614,7 @@
       "speedKmh": 17,
       "fleetSize": 13,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -628,7 +628,7 @@
       "speedKmh": 26,
       "fleetSize": 7,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -642,7 +642,7 @@
       "speedKmh": 26,
       "fleetSize": 6,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     },
@@ -656,7 +656,7 @@
       "speedKmh": 26,
       "fleetSize": 6,
       "vehicle": "camioneta_rural",
-      "fareSoles": null,
+      "fareSoles": 1,
       "hasPath": false,
       "source": "Plan Regulador de Rutas - Municipalidad Provincial de Puno"
     }

@@ -52,9 +52,14 @@
     "db:up": "docker compose up -d db",
     "db:down": "docker compose down",
     "db:seed:build": "node scripts/import-routes-csv.mts",
-    "migrate": "docker compose exec -T db psql -U navitour -d navitour -v ON_ERROR_STOP=1 -f /database/schema.sql",
-    "seed": "docker compose exec -T db psql -U navitour -d navitour -v ON_ERROR_STOP=1 -f /database/seeds/001_puno_plan_regulador.sql",
-    "db:coverage": "docker compose exec -T db psql -U navitour -d navitour -v ON_ERROR_STOP=1 -c \"SELECT * FROM route_coverage ORDER BY code\""
+    "db:paths:build": "node scripts/import-routes-geojson.mts",
+    "migrate": "bash scripts/migrate.sh",
+    "seed": "for f in database/seeds/*.sql; do echo \"→ $f\"; docker compose exec -T db psql -U navitour -d navitour -v ON_ERROR_STOP=1 -q -f \"/$f\" || exit 1; done",
+    "db:coverage": "docker compose exec -T db psql -U navitour -d navitour -v ON_ERROR_STOP=1 -c \"SELECT * FROM route_coverage ORDER BY code\"",
+    "db:network": "mkdir -p backend/algorithms/.cache && docker compose exec -T db psql -U navitour -d navitour -At -c \"SELECT transit_network('puno')\" > backend/algorithms/.cache/puno-network.json && echo \"✔ backend/algorithms/.cache/puno-network.json\"",
+    "algo:install": "npm --prefix backend/algorithms install",
+    "algo:test": "npm --prefix backend/algorithms test",
+    "algo:benchmark": "npm --prefix backend/algorithms run benchmark"
   },
   "private": true
 }
