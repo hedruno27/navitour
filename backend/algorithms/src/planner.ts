@@ -39,7 +39,7 @@ export type RideLeg = {
   lineCode: string;
   sign?: string;
   vehicle: Vehicle;
-  fare: number;
+  fare: number | null;
   boardStopId: string;
   alightStopId: string;
   /** Paraderos recorridos, incluidos los de subida y bajada. */
@@ -55,7 +55,8 @@ export type Journey = {
   legs: Leg[];
   /** Puerta a puerta: caminatas + esperas + viaje. */
   totalMinutes: number;
-  totalFare: number;
+  /** Suma de tarifas; `null` si alguna combi del viaje no tiene tarifa confirmada. */
+  totalFare: number | null;
   walkMeters: number;
   transfers: number;
   /** Costo generalizado minimizado (incluye penalizaciones). */
@@ -189,7 +190,7 @@ function toJourney(
   });
 
   let totalMinutes = 0;
-  let totalFare = 0;
+  let totalFare: number | null = 0;
   let walkMeters = 0;
   let rides = 0;
   for (const leg of legs) {
@@ -198,7 +199,7 @@ function toJourney(
       walkMeters += leg.meters;
     } else {
       totalMinutes += leg.waitMinutes + leg.rideMinutes;
-      totalFare += leg.fare;
+      totalFare = totalFare === null || leg.fare === null ? null : totalFare + leg.fare;
       rides++;
     }
   }
@@ -206,7 +207,7 @@ function toJourney(
   return {
     legs,
     totalMinutes,
-    totalFare: Math.round(totalFare * 100) / 100,
+    totalFare: totalFare === null ? null : Math.round(totalFare * 100) / 100,
     walkMeters,
     transfers: Math.max(0, rides - 1),
     cost: result.cost,

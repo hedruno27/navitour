@@ -1,0 +1,136 @@
+{
+  "type": "FeatureCollection",
+  "name": "Puno_Paraderos_Terminales_y_Nodos_Clave",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "stop_id": "PAR-N01",
+        "name": "Paradero Cementerio / Alto Puno",
+        "type": "terminal_norte",
+        "sector": "Alto Puno"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-70.0368, -15.8125]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "stop_id": "PAR-N02",
+        "name": "Paradero Uros Chulluni",
+        "type": "terminal_norte",
+        "sector": "Uros Chulluni"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-70.0215, -15.8050]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "stop_id": "PAR-N03",
+        "name": "Ciudad Universitaria UNA Puno / Av. Floral",
+        "type": "parada_intermedia",
+        "sector": "Floral - Sesquicentenario"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-70.0148, -15.8255]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "stop_id": "PAR-C01",
+        "name": "Entorno Parque Pino / Jr. Deustua / Jr. Tacna",
+        "type": "parada_centro",
+        "sector": "Centro Histórico"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-70.0258, -15.8405]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "stop_id": "PAR-C02",
+        "name": "Mercado Central / Jr. Pardo - Jr. Cajamarca",
+        "type": "parada_intermedia",
+        "sector": "Mercado Central"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-70.0265, -15.8385]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "stop_id": "PAR-C03",
+        "name": "Av. Simón Bolívar / Terminal - Eje Central",
+        "type": "parada_intermedia",
+        "sector": "Simón Bolívar"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-70.0205, -15.8475]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "stop_id": "PAR-S01",
+        "name": "Paradero Tepro / Salcedo / Rinconada",
+        "type": "terminal_sur",
+        "sector": "Salcedo - Rinconada"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-70.0085, -15.8715]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "stop_id": "PAR-S02",
+        "name": "Paradero C.P. Jayllihuaya",
+        "type": "terminal_sur",
+        "sector": "Jayllihuaya"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-69.9890, -15.8960]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "stop_id": "PAR-O01",
+        "name": "Paradero Alto Alianza / Bellavista / San José",
+        "type": "terminal_oeste",
+        "sector": "Bellavista - San José"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-70.0315, -15.8265]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "stop_id": "PAR-O02",
+        "name": "Paradero Manto 2000 / Circunvalación Sur",
+        "type": "terminal_suroeste",
+        "sector": "Manto 2000"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-70.0365, -15.8485]
+      }
+    }
+  ]
+}

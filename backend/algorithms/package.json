@@ -19,7 +19,8 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "test": "node --test \"tests/**/*.test.ts\"",
-    "benchmark": "node bench/benchmark.ts"
+    "benchmark": "node bench/benchmark.ts",
+    "benchmark:real": "node bench/real-network.ts"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

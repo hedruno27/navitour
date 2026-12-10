@@ -1,6 +1,7 @@
 import type { Coord } from './geo.ts';
 
-export type Vehicle = 'combi' | 'micro';
+/** Igual que el enum vehicle_type de PostGIS. */
+export type Vehicle = 'combi' | 'micro' | 'camioneta_rural' | 'bus';
 
 /** Paradero físico (route_stops / stops en PostGIS). */
 export type Stop = {
@@ -20,8 +21,8 @@ export type Line = {
   /** Letrero del parabrisas: «MUELLE – SALCEDO». */
   sign?: string;
   vehicle: Vehicle;
-  /** Tarifa en soles (adulto). */
-  fare: number;
+  /** Tarifa en soles (adulto); `null` si aún no está confirmada. */
+  fare: number | null;
   /** Minutos entre combis; la espera esperada es la mitad. */
   headwayMinutes?: number;
   /** Paraderos en orden de recorrido (al menos 2). */

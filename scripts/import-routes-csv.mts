@@ -1,4 +1,4 @@
-// Importa el catálogo de rutas del Plan Regulador (CSV) y genera:
+// Importa el catálogo de rutas del Plan Regulador (CSV) + tarifas (tarifas_puno.csv) y genera:
 //   1. database/seeds/001_puno_plan_regulador.sql  → carga idempotente en PostgreSQL
 //   2. src/features/lines/data/puno-lines.json      → copia para la app mientras no exista la API
 //
@@ -9,6 +9,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 
 const CSV_PATH = 'database/seeds/data/rutas_puno_plan_regulador.csv';
+const FARES_PATH = 'database/seeds/data/tarifas_puno.csv';
 const SQL_PATH = 'database/seeds/001_puno_plan_regulador.sql';
 const JSON_PATH = 'src/features/lines/data/puno-lines.json';
 const CITY = { id: 'puno', name: 'Puno', lng: -70.0287, lat: -15.8406 };
@@ -106,6 +107,23 @@ const lines = body.map((cells) => {
     source: row.fuente || 'Plan Regulador de Rutas - Municipalidad Provincial de Puno',
   };
 });
+
+// --- Tarifas confirmadas por el equipo (pisan el vacío del Plan Regulador) ---
+// Fila «*» = tarifa general; filas con código = excepciones. Una tarifa del CSV principal tiene prioridad.
+const [fareHeader, ...fareRows] = parseCsv(readFileSync(FARES_PATH, 'utf8').replace(/^﻿/, ''));
+const fareCol = (name: string) => fareHeader.indexOf(name);
+if (fareCol('codigo') < 0 || fareCol('tarifa_soles') < 0) {
+  errors.push(`${FARES_PATH}: necesita las columnas «codigo» y «tarifa_soles»`);
+}
+const fares = new Map<string, number>();
+for (const cells of fareRows) {
+  const code = (cells[fareCol('codigo')] ?? '').trim();
+  const fare = Number((cells[fareCol('tarifa_soles')] ?? '').trim());
+  if (!Number.isFinite(fare) || fare <= 0) errors.push(`${FARES_PATH}: tarifa inválida para «${code}»`);
+  else if (code !== '*' && !seen.has(code)) errors.push(`${FARES_PATH}: la ruta «${code}» no está en el catálogo`);
+  else fares.set(code, fare);
+}
+for (const line of lines) line.fareSoles ??= fares.get(line.code) ?? fares.get('*') ?? null;
 
 if (errors.length) {
   console.error(`El CSV tiene ${errors.length} problema(s):\n- ${errors.join('\n- ')}`);

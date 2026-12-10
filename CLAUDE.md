@@ -151,9 +151,13 @@ npm run benchmark                           # Verifica que el cálculo esté baj
 
 ### Base de datos
 ```bash
-psql $DATABASE_URL -f database/schema.sql        # Crear esquema inicial
-npm run migrate                                     # Aplicar migraciones pendientes
-npm run seed                                          # Cargar datos de prueba (rutas ficticias)
+npm run db:up                                       # PostgreSQL + PostGIS local (docker compose)
+npm run migrate                                     # Aplica las migraciones pendientes (tabla schema_migrations)
+npm run db:seed:build                                # CSV Plan Regulador + tarifas_puno.csv → seeds/001 y puno-lines.json
+npm run db:paths:build                               # GeoJSON de recorridos → seeds/002 (recorridos + paraderos sugeridos)
+npm run seed                                          # Carga todos los seeds (idempotentes)
+npm run db:coverage                                   # Qué le falta a cada ruta (tarifa, recorrido, paraderos)
+npm run db:network                                    # Exporta la red para el algoritmo (backend/algorithms/.cache)
 ```
 
 ### Tests

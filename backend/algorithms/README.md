@@ -7,6 +7,7 @@ para poder probarlo y medirlo aislado (meta del PRD: **< 2 s** por consulta).
 npm install
 npm test            # tests unitarios (node:test, Node ≥ 22.18 ejecuta .ts directamente)
 npm run benchmark   # mide la meta de < 2 s en una ciudad sintética más grande que Puno
+npm run benchmark:real  # lo mismo con la red real (antes: `npm run db:network` en la raíz)
 npm run typecheck
 npm run build       # compila a dist/ (para Cloud Functions o un servicio Node)
 ```

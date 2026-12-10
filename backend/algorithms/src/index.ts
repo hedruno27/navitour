@@ -23,3 +23,4 @@ export {
 export { bestFirstSearch, type SearchProblem, type SearchResult } from './search.ts';
 export { GridIndex, type Nearby } from './spatial-index.ts';
 export type { Line, Network, Stop, Vehicle } from './types.ts';
+export { type DatabaseNetwork, networkFromDatabase } from './from-database.ts';

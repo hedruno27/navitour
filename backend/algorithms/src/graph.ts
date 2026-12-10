@@ -120,7 +120,7 @@ export function buildGraph(network: Network, options: Partial<GraphOptions> = {}
     lineIds.add(line.id);
     const n = line.stopIds.length;
     if (n < 2) throw new Error(`La línea ${line.id} necesita al menos 2 paraderos`);
-    if (!(line.fare >= 0) || !Number.isFinite(line.fare)) throw new Error(`Tarifa inválida en ${line.id}`);
+    if (line.fare !== null && (!(line.fare >= 0) || !Number.isFinite(line.fare))) throw new Error(`Tarifa inválida en ${line.id}`);
     if (line.headwayMinutes !== undefined && !(line.headwayMinutes > 0)) {
       throw new Error(`Frecuencia inválida en ${line.id}`);
     }
@@ -129,7 +129,7 @@ export function buildGraph(network: Network, options: Partial<GraphOptions> = {}
     }
 
     const wait = (line.headwayMinutes ?? opts.defaultHeadwayMinutes) / 2;
-    const boardCost = wait + opts.boardingPenaltyMinutes + line.fare * opts.minutesPerSol;
+    const boardCost = wait + opts.boardingPenaltyMinutes + (line.fare ?? 0) * opts.minutesPerSol;
     const first = node;
 
     for (let i = 0; i < n; i++) {
