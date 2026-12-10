@@ -10,6 +10,8 @@ type Props = {
   floating?: ReactNode;
   /** Avisa el alto de la hoja (para que el mapa deje ese espacio libre). */
   onHeight?: (height: number) => void;
+  /** false dentro de pestañas: la barra inferior ya respeta el área segura. */
+  safeBottom?: boolean;
   style?: StyleProp<ViewStyle>;
 };
 
@@ -18,12 +20,12 @@ type Props = {
  * Por ahora no se arrastra; el asa es visual. Si hace falta arrastrar, se cambia
  * la implementación aquí sin tocar las pantallas.
  */
-export function BottomSheet({ children, floating, onHeight, style }: Props) {
+export function BottomSheet({ children, floating, onHeight, safeBottom = true, style }: Props) {
   const insets = useSafeAreaInsets();
   return (
     <View
       onLayout={onHeight && ((e: LayoutChangeEvent) => onHeight(e.nativeEvent.layout.height))}
-      style={[styles.sheet, { paddingBottom: Math.max(insets.bottom, 0) + 28 }, style]}>
+      style={[styles.sheet, { paddingBottom: (safeBottom ? insets.bottom : 0) + (safeBottom ? 28 : spacing.s4) }, style]}>
       {floating && <View style={styles.floating}>{floating}</View>}
       <View style={styles.handle} />
       {children}

@@ -38,6 +38,7 @@ export default function RootLayout() {
           headerShown: false,
           contentStyle: { backgroundColor: colors.surface },
         }}>
+        <Stack.Screen name="(tabs)" />
         <Stack.Screen name="premium" options={{ presentation: 'modal' }} />
         <Stack.Screen name="report" options={{ presentation: 'modal' }} />
       </Stack>

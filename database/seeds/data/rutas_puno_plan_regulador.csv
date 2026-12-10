@@ -1,0 +1,48 @@
+codigo,empresa,distrito_inicial,distrito_final,distancia_km_total,intervalo_min,velocidad_kmh,flota_total,tipo_unidad,tarifa_soles,coordenadas_disponibles,fuente
+RTU-01,ANCCO HERMANOS,Urb. 27 de Junio,Torres San Carlos,20.05,3,22,21,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-02,EMPRESA DE TRANSP CRISTO MORADO S.A.,Cementerio Alto Puno,Villa del Lago,22.33,3,24,20,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-03,TRANSPORTES 8 DE SETIEMBRE S.C.R.L.,Alto de la Alianza,Rinconada (Centro de Salud),20.12,7,26,8,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-04,MASTER TRANS S.R.LTDA.,Llavini,Jr. Segundo Salazar,18.19,4,17,17,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-05,EMP TRANSPORTE URBANO PASJS EL BALSERITO,Barrio Indoamerica,Villa del Lago CEI 324,15.30,3,20,18,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-06A,EMPRESA DE TRANSPORTES TURISMO CLASSIC Y SERVICIOS MULTIPLES S.R.L,Parque Micaela Bastidas,Rinconada (Centro de Salud),21.10,3,22,21,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-06B,TRANSPORTES FORTALEZA E I R L,Alto de la Alianza,Rinconada (Centro de Salud),22.12,5,26,11,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-06C,EMP. DE TRANSP. NUEVO HORIZONTE S.C.R.L,P.M. Bastidas,Tepro,18.53,7,20,9,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-07,EMPRESA DE TRANSPORTES ROMA S.C.R.LTDA.,Alto de la Alianza,Tepro - Salcedo,22.45,7,20,11,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-09,EMPRESA DE TRANSPORTES LIBERTADOR SRL,Villa Florida,Tepro - Salcedo,21.39,7,26,7,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-10,EMPRESA DE TRANSPORTES VIRGEN DE CHAPI - LOS PIONEROS S.R.L.,Barrio Las Cruces,Barrio Las Cruces,10.45,7,20,6,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-11A,EMP TRANSP MARIA AUXILIADORA S.R.LTDA,Jr. Selva Alegre (Fac. Ing. Economica),Centro de Salud (AA.HH. Simon Bolivar),15.75,6,20,9,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-12,EMPRESA DE TRANSPORTES LA JOYA DEL SUR S.A.C.,Aprovi,Tepro - Salcedo,19.85,5,17,15,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-12A,EMP. TRANSPORTES SANTA ROSA S.C.R.LTDA.,Villa Florida,Tepro - Salcedo,20.52,5,17,16,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-12B,EMPRESA DE TRANSPORTES AROMA SCR.LTDA.,Grifo de la Universidad Nacional del Altiplano,Av. Gardenias (Parque),19.20,7,17,10,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-13,E.M.P. NUEVA ESPERANZA SR.LTDA.,Av. Sesquicentenario (Posada del Inca),Mirador,18.73,2,24,26,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-14,EMP.TRANSP.URB.ESTRELLA DEL SUR S.R.LTDA,Barrio San Jose,AA.HH. Simon Bolivar,14.11,2,21,22,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-15,EMP TRANSPORTES SAN FRANCISCO DE ASIS SCR.LTDA,Jr. Alto de la Luna,Rinconada (Centro de Salud),21.20,2,20,36,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-15C,EMP TRANSPORTE URBANO PASJS EL BALSERITO,Jr. Alto de la Luna,Rinconada (Centro de Salud),20.18,7,20,10,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-15D,"EMPRESA DE TRANSPORTES 8 DE DICIEMBRE SRL. Y EMTRASE VIRGEN DEL CARMEN E.I.R.LTDA.",Jr. Alto de la Luna,Rinconada (Centro de Salud),20.50,2,20,33,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-15E,"EMP DE TRANSP VIRGEN DE URCUPINA EIRLTDA Y EMP DE TRANSP. RAYO DEL SOL",Jr. Alto de la Luna,Rinconada (Centro de Salud),21.21,3,24,19,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-16,EMP TRANSP 14 DE SETIEMBRE SCRL,Municipalidad del Centro de Uros Chulluni,Torres de San Carlos,19.02,2,20,31,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-17,EMP DE TRANSP LOS MAGNIFICOS DEL SUR SCR,Barrio Indoamerica,Av. Juliaca / Av. Alto de la Alianza,21.10,6,20,12,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-18,TRANSPORTES AL PARAISO SRLTDA,Isla Esteves,Tepro,22.28,4,22,16,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-18A,EMP DE TRASP DE SERV URBANO 24 DE MAYO S,Puerta Facultad de Ingenieria Economica,Centro de Salud,17.34,3,26,15,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-19,EMP TRASP PRIMERO DE MAYO S.R.LTDA.,Villa Florida,Torres de San Carlos,15.86,2,22,23,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-20,EMP. DE TRANSP. SAN JUDAS TADEO,Cementerio Alto Puno,Torres San Carlos,21.17,3,17,26,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-20A,EMP. DE TRANSP. SAN JUDAS TADEO,Totorani,Torres San Carlos,21.99,7,26,7,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-21,EMPRESA DE TRANSPORTES LLAVINI SCRL.LTDA,Aprovi,Tepro,20.45,3,24,19,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-21A,EMPRESA DE TRANSPORTES LUVA E I R LTDA,Villa Florida,Tepro,20.12,6,22,10,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-22,EMPRESA DE TRASNPORTES URBANO PASAJERO REYES,Aprovi,Villa del Lago CEI 324,13.68,2,22,21,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-23,EMP DE TRANSP SR DE LA JUSTICIA SCRL,Totorani,Tepro,25.91,7,26,9,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-24,EMPRESA DE TRANSPORTES SAN SANTIAGO S A,Isla Esteves,Tepro,21.10,5,20,13,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-25,EMPRESA TRANSPORTES SANTA MARIA SCRLTDA.,Aprovi,Centro de Salud,13.51,3,24,12,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-26,EMPRESA DE TRANSP CRISTO MORADO S.A.,Av. Floral / Av. El Sol,Av. Floral / Av. El Sol,7.28,1,26,17,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-28,EMP DE TRANSP Y SERV MULT PRIMAVERA SRL,Puerta Facultad de Ingenieria Economica,Tepro,19.60,7,26,7,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-33,"EMPRESA DE TRANSPORTES 2 DE FEBRERO S.R. Y EMP. VIRGEN DE LA CANDELARIA",Isla Esteves,Comunidad Del Peru,19.41,3,22,23,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-35,EMP. DE TRANSPORTES APOSTOL SANTIAGO SRL,Av. Floral (Grifo de la Universidad Nacional Altiplano),Paradero Nro.15,20.70,5,22,12,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-36,EMPRESA DE TRANSPORTES AMISTAD SAC,Capilla Machallata,Rio Llantenami,16.22,5,17,13,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-37,CONSORCIO GUERRA S.C.R.LTDA.,Capilla Machallata,Rio Llantenami,16.22,4,20,14,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-39,EMP. DE TRANSP. VIRGEN DE ROSARIO DE JAYLLIHUAYA,Jr. 2 de Mayo,Paradero Nro.16,20.82,6,26,9,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-40,TRANSPORTES ZAVALETA S.R.L.,Municipalidad del Centro Poblado de Uros Chuluni,Torres San Carlos,21.06,6,26,9,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-41,EMPRESA DE TRANSPORTES NUEVA ALIANZA SCR,Cementerio de Alto Puno,Plaza De Armas - Jallihuaya Pdro 11,29.13,6,20,17,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-42,EMPRESA DE TRANSPORTES DANTE NAVA,Villa Florida,Torres San Carlos,13.75,4,17,13,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-44,EMPRESA DE TRANSPORTE COPACABANA SUR SRL,Grifo de la Universidad Nacional del Altiplano,Tepro,17.40,7,26,7,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-44A,EMPRESA DE TRANSPORTES SAN CRISTOBAL DE BORJA,Grifo de la Universidad Nacional del Altiplano,Tepro,19.71,7,26,6,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno
+RTU-50,EMPRESA DE TRANSPORTES SAN LUIS DE ALBA S.C.R.L.,Triangulo Jr. Jorge Basadre,Paradero Nro.16,20.15,7,26,6,Camioneta Rural,,no,Plan Regulador de Rutas - Municipalidad Provincial de Puno

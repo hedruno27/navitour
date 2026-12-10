@@ -87,6 +87,7 @@ export default function HomeScreen() {
       </View>
 
       <BottomSheet
+        safeBottom={false}
         onHeight={setSheetHeight}
         floating={
           !isSearching && (

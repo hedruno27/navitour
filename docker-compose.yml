@@ -1,0 +1,18 @@
+# Base de datos de rutas para desarrollo local: PostgreSQL 17 + PostGIS 3.5.
+#   npm run db:up      → levanta la base
+#   npm run migrate    → crea el esquema
+#   npm run seed       → carga las rutas del Plan Regulador
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_USER: navitour
+      POSTGRES_PASSWORD: navitour_dev   # solo desarrollo local
+      POSTGRES_DB: navitour
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./database:/database:ro
+      - navitour-db:/var/lib/postgresql/data
+volumes:
+  navitour-db:

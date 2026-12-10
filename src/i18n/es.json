@@ -116,5 +116,47 @@
     "detailPlaceholder": "Cuéntanos qué viste (opcional)",
     "send": "Enviar reporte",
     "sent": "¡Gracias! Nuestro equipo lo verifica en campo en máx. {{count}} días."
+  },
+  "tabs": {
+    "explore": "Explorar",
+    "lines": "Rutas",
+    "profile": "Perfil"
+  },
+  "lines": {
+    "title": "Rutas de Puno",
+    "count_one": "{{count}} ruta autorizada",
+    "count_other": "{{count}} rutas autorizadas",
+    "searchPlaceholder": "Código, empresa o barrio",
+    "empty": "No encontramos rutas para «{{query}}».",
+    "every": "Cada {{count}} min",
+    "fleet_one": "{{count}} unidad",
+    "fleet_other": "{{count}} unidades",
+    "distanceValue": "{{km}} km",
+    "speedValue": "{{count}} km/h",
+    "from": "Desde",
+    "to": "Hasta",
+    "company": "Empresa",
+    "frequency": "Frecuencia",
+    "fleetLabel": "Flota",
+    "distanceLabel": "Recorrido",
+    "speed": "Velocidad",
+    "fare": "Tarifa",
+    "fareUnknown": "Por confirmar",
+    "pathMissing": "Todavía no tenemos el recorrido de esta ruta en el mapa: lo estamos mapeando en campo. ¿La conoces? Ayúdanos con un reporte.",
+    "source": "Fuente: {{source}}",
+    "notFound": "No encontramos esa ruta."
+  },
+  "profile": {
+    "title": "Perfil",
+    "language": "Idioma",
+    "premiumInactive": "No activo · {{price}} por {{count}} días",
+    "premiumActive": "Activo",
+    "seeBenefits": "Ver beneficios",
+    "help": "Ayuda",
+    "reportChange": "Reportar un cambio de ruta, tarifa o paradero",
+    "about": "Acerca de",
+    "version": "Versión {{version}}",
+    "dataSource": "Rutas: Plan Regulador de Rutas, Municipalidad Provincial de Puno.",
+    "catalog": "Catálogo de componentes (desarrollo)"
   }
 }
